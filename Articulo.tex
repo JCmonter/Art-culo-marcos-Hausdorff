@@ -2513,18 +2513,20 @@ Another consequence about the interaction between $T_1$ and strongly stacked pro
 is the following.
 
 \begin{prop}\label{Cocientescompactos}
-    Let $A$ be a $T_1$ frame. Then the following statements are equivalents:
+    Let $A$ be a frame. The following statements hold:
     \begin{enumerate}
-        \item $A$ is strongly stacked.
-        \item Every compact quotient is spatial.
+        \item If $A$ is a $T_1$ strongly stacked frame, then every compact quotient is spatial.
+        \item If every compact quotient is spatial, then $A$ is a strongly stacked frame.
     \end{enumerate}
 \end{prop}
 
 \begin{proof}
-    Suppose that $A$ is strongly stacked. By Proposition~\ref{focales}, $v_F=w_F$ for every $F\in A^\wedge$.
+    \mbox{}
+    \begin{enumerate}
+    \item Suppose that $A$ is strongly stacked. By Proposition~\ref{focales}, $v_F=w_F$ for every $F\in A^\wedge$.
     Moreover, $A_{w_F}$ is spatial. Therefore, every compact quotien is spatial.
 
-    Conversely, let $A$ be a frame and let $(F, Q)$ an HM pair. By hypothesis, $A_{v_F}$ is 
+    \item Let $A$ be a frame and let $(F, Q)$ an HM pair. By hypothesis, $A_{v_F}$ is 
     spatial and, by~\cite[Lemma 5.7.1]{sexton2003}, $\pt A_{v_F}=Q$. Hence, $A_{v_F}\cong \mathcal{O}Q$ and
     \[
     \mathcal{U}_{A_F}\colon A_{v_F}\to \mathcal{O}Q
@@ -2535,7 +2537,8 @@ is the following.
     \[
     \rho_*\circ \rho=[Q']\quad \text{and}\quad h=\rho\circ \mathcal{U}.
     \]
-    Therefore, $\mathcal{U}_*\circ [Q']\circ \mathcal{U}=h_*\circ h=v_F$.   
+    Therefore, $\mathcal{U}_*\circ [Q']\circ \mathcal{U}=h_*\circ h=v_F$. 
+    \end{enumerate}  
 \end{proof}
 
 We now compare stackedness with the stronger
