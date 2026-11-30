@@ -240,9 +240,9 @@ A filter $F$ on $A$ is \emph{open} if, for every directed $D\subseteq A$,
 We write $A^\wedge$ for the collection of open filters.
 
 \begin{prop}\label{fF}
-Let $f=f^*\colon A\to B$ be a frame morphism. If $G\in B^\wedge$, then $f_*G\in A^\wedge$ and
+Let $f=f^*\colon A\to B$ be a frame morphism. If $G\in B^\wedge$, then $f_*[G]\in A^\wedge$ and
 \begin{equation}\label{Imagenfiltros}
-f_*G=\{a\in A\mid f(a)\in G\}.
+f_*[G]=\{a\in A\mid f(a)\in G\}.
 \end{equation}
 \end{prop}
 
@@ -250,14 +250,16 @@ Every nucleus $j$ determines its \emph{admissible filter}
 \[
 \nabla(j)=\{a\in A\mid j(a)=1\}.
 \]
-Given a filter $F$, the least nucleus admitting $F$ is
-\begin{equation}\label{fittednuclei}
-v_F=f_F^\infty=\bigvee_{a\in F}v_a,
-\qquad
-f_F(x)=\bigvee_{a\in F}(a\succ x),
-\end{equation}
-where the join defining $v_F$ is taken in $NA$.
-For $F\in A^\wedge$, one has $\nabla(v_F)=F$. Thus, open filters correspond bijectively to fitted nuclei whose admissible filters are open (\cite[Lemmas 4.2 and 4.3]{escardo2003joins}).
+Given a filter $F$, define
+\[
+f_F=\bigvee_{a\in F}v_a\qquad \text{and}\qquad f_F(x)=\bigvee_{a\in F}(a\succ x)
+\]
+and produced the ordinal iterates
+\[
+f_F^0=\id_A,\qquad f^{\alpha+1}_F=f_F\circ f_F^\alpha,\qquad f_F^\lambda=\dot{\bigvee}\{f_F^\alpha\mid \alpha<\lambda\},
+\]
+for each ordinal $\alpha$ and limit ordinal $\lambda$. If $F\in A^\wedge$ and denoted $v_F=f_F^\infty$, $v_F$ is the least nucleus 
+admitting $F$. It is the \emph{fitted nucleus} associated to $F$. Thus, open filters correspond bijectively to fitted nuclei (\cite[Lemmas 4.2 and 4.3]{escardo2003joins}).
 
 For a topological space $S$ and $E\subseteq S$, 
 \[
@@ -283,6 +285,18 @@ It is dual to $[E']$ under complementation:
 \[
 \langle E\rangle(X)=\bigl([E'](X')\bigr)'.
 \]
+
+If $F\in \mathcal{O}S^\wedge$, we define
+the derivative $\partial_F$ on $\mathcal CS$ by
+\[
+    \partial_F(X)=
+    \bigcap_{V\in F}\overline{V\cap X}.
+\]
+By duality, we have
+\begin{equation}\label{ComplementoDual}
+    \partial_F(X)=(f_F(X'))'.
+\end{equation}
+
 For $S=\pt(A)$, the Hofmann--Mislove Theorem (\cite[Theorem 2.16]{hofmann2006local}), identifies $A^\wedge$ with the compact saturated subsets of $S$ ($\mathcal{Q}S)$. 
 Explicitly, the corresponding sets and filters are
 \[
@@ -294,17 +308,12 @@ When the corresponding open filter or compact saturated subset
 is clear from the context, we write simply $(F,Q)$ for a pair
 associated by the Hofmann--Mislove theorem and call it an
 \emph{HM pair}. If $\pt(A)=\varnothing$, the only open filter is $A$, 
-corresponding to $Q=\varnothing$ and to the trivial fitted quotient $v_A=\top_{NA}$.
+corresponding to $Q=\varnothing$ and to the trivial fitted quotient $v_A=\tp_A$.
 
-If $Q\in \mathcal{Q}S$, we denote by $\partial_F=\langle Q\rangle$
-the associated idempotent derivative; thus
-\[
-\partial_F(X)=\overline{Q\cap X},
-\qquad X\in\mathcal{C}S.
-\]
 %\subsection{Compact quotients and admissibility intervals}
 
-Recall that the quotient $A_j$ determined by a nucleus $j$ is compact if and only if $\nabla(j)$ is an open filter (\cite[Lemma 4.4]{escardo2003joins}). In particular, for each $F\in A^\wedge$, the fitted nucleus $v_F$ determines a compact quotient. However, a compact quotient need not be uniquely determined by its admissible filter.
+Recall that the quotient $A_j$ determined by a nucleus $j$ is compact if and only if $\nabla(j)$ is an open filter (\cite[Lemma 4.4]{escardo2003joins}). In particular, for each $F\in A^\wedge$, the nucleus $v_F$ determines a compact quotient. 
+However, a compact quotient need not be uniquely determined by its admissible filter.
 
 For $F\in A^\wedge$, let
 \begin{equation}\label{ConjuntoM}
@@ -315,7 +324,7 @@ Define
 \[
 w_F(x)=\bigwedge\{m\in M\mid x\leq m\}
 \]
-and the nucleus $w_F$ is the greatest nucleus with admissible filter $F$, whereas $v_F$ is the least one. Consequently,
+and the nucleus $w_F$ is the greatest nucleus with admissible filter $F$. Consequently,
 \[
 \{j\in NA\mid\nabla(j)=F\}=[v_F,w_F].
 \]
@@ -324,17 +333,18 @@ We call this the \emph{admissibility interval} associated with $F$. Evaluating a
 [v_F(0),w_F(0)]\subseteq A.
 \]
 
-Let $Q\in \mathcal{Q}S$, put
-$G=\{U\in\mathcal OS\mid Q\subseteq U\}$.
-Then
+Let $(F,Q)$ a HM pair. Put
+$G=\{U\in\mathcal OS\mid Q\subseteq U\}\in \mathcal{O}S^\wedge$ and for $a\in A$,
+\[
+a\in F\iff Q\subseteq \mathcal{U}(a)\iff \mathcal{U}(a)\in G.
+\]
+When $F, Q, G$ are related as above, we call $(F, Q, G)$ is a \emph{HM triple}.
+Furthermore, if $(G, Q)$ is a HM pair,
 \[
 \nabla([Q'])=G,
 \qquad
 v_G\leq[Q']\leq w_G.
 \]
-
-More generally, let $F\in A^\wedge$, $Q\in \mathcal{Q}S$, and put
-$G\in \mathcal{O}S^\wedge$, we call $(F,Q,G)$ an \emph{HM triple}. 
 
 We work with two different patch constructions, point-sensitive patch and point-free patch (view~\cite[Sections 6-7]{sexton2006point}). 
 For $S$ an space, consider the set
@@ -360,7 +370,7 @@ A \arrow[rr, "\eta", bend left] \arrow[r, "i"'] & PA \arrow[r, "\iota"', hook] &
 \end{tikzcd}
 \qquad \eta(a)=u_a,
 \]
-where $a\in A$. Thus, $A$ is \emph{patch trivial} if $A\cong PA$.
+where $a\in A$. Thus, \(A\) is \emph{patch trivial} if the canonical frame morphism \(i:A\to PA\), $i(a)=u_a$, is an isomorphism.
 
 
 \done{Combianar secciones 2 y 3}
@@ -831,7 +841,7 @@ only if it is both packed and stacked
 characterization, we now introduce point-free
 counterparts of stackedness and strong stackedness.
 
-Let $S$ be a topological space and let ($G\in \mathcal{O}S^\wedge$, $Q\in \mathcal{Q}S$) be an HM pair.
+Let $S$ be a sober space and let ($G, Q$) be an HM pair.
 Recall that $S$ is stacked if
 \[
 v_G(\varnothing)=(Q')^\circ
@@ -848,7 +858,7 @@ Denote by
 \] 
 the right adjoint of the spatial reflection. 
 \begin{prop}\label{morfismo} 
-For every $k\in[v_G,w_G]$, the lifiting
+Let $(F, Q, G)$ a HM triple. If $k\in[v_G,w_G]$, the lifting
 \[
 \mathcal U_*\circ k\circ\mathcal U
 \]
@@ -859,16 +869,12 @@ is a nucleus on $A$ with admissible filter $F$.
 The composite $\mathcal U_*\circ k\circ \mathcal{U}$
 is a nucleus on $A$. Moreover, since
 $\nabla(k)=G$ and
-$\mathcal U_*(V)=1$ if and only if $V=S$,
+$\mathcal U_*(V)=1$ if and only if $V=S$. For $x\in A$
 we obtain
 \[
-\begin{aligned}
-\nabla(\mathcal U_*\circ k\circ\mathcal U)
-&=\mathcal U^{-1}[\nabla(k)]\\
-&=\mathcal U^{-1}[G]
-=F.
-\end{aligned}
-\]
+x\in \nabla(\mathcal U_*\circ k\circ\mathcal U)
+\iff k(\mathcal{U}(x))=S\iff\mathcal{U}(x)\in G\iff x\in F.
+\]|
 Hence $\mathcal U_*\circ k\circ\mathcal U$ belongs
 to the admissibility interval $[v_F,w_F]$.
 \end{proof}
@@ -884,17 +890,13 @@ and, in particular,
 v_F\leq\Phi(k)\leq w_F.
 \]
 
-\begin{cor}\label{lem:auxiliar}
-If $A=\mathcal OS$, then $\mathcal U_*\circ[E]\circ\mathcal U=[E]$
+\begin{prop}\label{lem:auxiliar}
+Let $S=\pt A$. If $A=\mathcal OS$, then $\mathcal U_*\circ[E]\circ\mathcal U=[E]$
 for every $E\subseteq S$.
-\end{cor}
+\end{prop}
 
 \begin{proof}
-Since $\mathcal U$ is an isomorphism,
-$\mathcal U_*=\mathcal U^{-1}$. Thus the
-lifting $\Phi$ reduces to the identity
-under the canonical identification, and
-hence $\Phi([E])=[E]$.
+Since \(A=\mathcal OS\) and \(S=\operatorname{pt}(A)\), under the canonical identification we have $\mathcal{U}_*=\id_{\mathcal{O}S}=\mathcal{U}$.
 \end{proof}
 
 We now return to the general setting. Let \(A\) be a frame, \(S=\pt(A)\), and let \((F,Q,G)\) be an H--M triple. 
@@ -923,17 +925,14 @@ Thus, it is enough to prove that
 \mathcal{U}(w_F(x))\subseteq M'\cup \mathcal{U}(x).
 \]
 
-Suppose that $y\in \mathcal{U}(w_F(x))$ and $y\notin M'$.
-Since $y\notin M'$, we have $y\in M$. Moreover,
-$y\in \mathcal{U}(w_F(x))$ implies $w_F(x)\nleq y$.
+Suppose that $y\in \mathcal{U}(w_F(x))$, $y\notin M'$ and $y\notin \mathcal{U}(x)$.
+Thus, $w_F(x)\nleq y$, $y\in M$ and $x\leq y$. 
 But
 \[
-w_F(x)=\bigwedge\{m\in M\mid x\leq m\}.
+w_F(x)=\bigwedge\{m\in M\mid x\leq m\}\leq y
 \]
-Hence $x\nleq y$, since otherwise
-$w_F(x)\leq y$, a contradiction. Therefore
-$y\in \mathcal{U}(x)$, proving the desired inclusion.
-Consequently, $\Phi(w_G)=w_F$.
+and it is a contradiction. Therefore
+$\mathcal{U}(w_F(x))\subseteq M'\cup \mathcal{U}(x)$, proving the desired inclusion.
 \end{proof}
 
 
@@ -947,7 +946,7 @@ in Sexton's definitions, the nucleus
 provides a natural point-free counterpart. 
 
 \begin{dfn}\label{def:apilado-marcos}
-Let $A$ be a frame and $(F,Q)$ an H--M pair.
+Let $A$ be a frame and $(F,Q)$ an HM pair.
 We say that:
 \begin{itemize}
     \item $A$ is \emph{$FQ$-stacked} if
@@ -963,12 +962,12 @@ We say that:
 The frame $A$ is \emph{stacked} (respectively,
 \emph{strongly stacked}) if it is $FQ$-stacked
 (respectively, $FQ$-strongly stacked) for every
-H--M pair $(F,Q)$.
+HM pair $(F,Q)$.
 \end{dfn}
 
-Clearly, every strongly stacked frame is stacked. Let us look that these properties are conservative. 
-We first establish the relation between the transfinite iterations defining the fitted nuclei on a space and
-on its frame of open sets.
+Clearly, every strongly stacked frame is stacked. We now show that these properties are conservative. 
+To this end, we first establish the relation between the corresponding transfinite iterations on 
+closed and open sets.
 
 \begin{lem}\label{inducciontransfinita}
 Let $\alpha\in \Ord$ and $X\in CS$. Then
@@ -1019,7 +1018,7 @@ The notions of stackedness and strong stackedness are conservative.
 
 \begin{proof}
 Let $S$ be a topological space and put
-$A=\mathcal OS$. For every H--M pair $(F,Q)$,
+$A=\mathcal OS$. For every HM pair $(F,Q)$,
 we have $v_F=[Q']$ whenever $S$ is strongly
 stacked. By Lemma \ref{lem:auxiliar},
 \[
@@ -1188,7 +1187,7 @@ Let $A$ be a $T_1$ frame. Then:
 \end{prop}
 
 \begin{proof}
-Let $(F,Q)$ be an H--M pair. Since $A$ is $T_1$,
+Let $(F,Q)$ be an HM pair. Since $A$ is $T_1$,
 we have $M=Q$, and hence $w_G=[Q']$.
 By Proposition \ref{igualdadwF},
 \[
@@ -1285,7 +1284,7 @@ imply spatiality, as the following example
 shows.
 
 \begin{ej}\label{T1+S no espacial}
-Let $B$ be an atomless complete Boolean algebra
+Let $B$ be an nontrivial atomless complete Boolean algebra
 and consider the frame
 \[
 A=B\times 2,
@@ -2542,9 +2541,9 @@ is the following.
 \end{proof}
 
 We now compare stackedness with the stronger
-separation property $(H)$. As shown in
-\cite{PasekaSmarda1992}, $(H)$ implies $T_1$. However,
-$(H)$ does not imply stackedness.
+separation property $\mathbf{(H)}$. As shown in
+\cite{PasekaSmarda1992}, $\mathbf{(H)}$ implies $T_1$. However,
+$\mathbf{(H)}$ does not imply stackedness.
 
 \begin{ej}\label{HnoS}
 Let $I=[0,1]$ with its usual topology and
@@ -2568,7 +2567,7 @@ $(H)$, with
 
 Since $\widetilde A$ is compact,
 $F=\uparrow1=\{1\}$ is an open filter.
-Let $(F,Q)$ be its corresponding H--M pair.
+Let $(F,Q)$ be its corresponding HM pair.
 As $1\notin\pt\widetilde A$, we have
 $Q=\pt\widetilde A$.
 
@@ -2598,19 +2597,19 @@ so $\widetilde A$ is not stacked.
 We next consider a stronger point-free
 version of the Hausdorff separation axiom.
 A frame $A$ is said to be strongly Hausdorff,
-or $(sH)$, if its codiagonal
+or $\mathbf{(sH)}$, if its codiagonal
 \[
-\nabla_A:A\oplus A\longrightarrow A
+\Delta_A:A\oplus A\longrightarrow A
 \]
 is a closed quotient.
 
-Unlike $(H)$, this condition imposes
+Unlike $\mathbf{(H)}$, this condition imposes
 a strong restriction on compact quotients,
 as the following result shows.
 
 
 \begin{prop}\label{sHimplicaKC}
-Every strongly Hausdorff frame is KC.
+Every $\mathbf{(sH)}$ frame is KC.
 \end{prop}
 
 \begin{proof}
@@ -2676,7 +2675,7 @@ construction yields a compact KC frame which, as we shall
 show, is not spatial.
 
 \begin{lem}\label{KCnotreg}
-Let $B$ be a complete atomless Boolean algebra, and let
+Let $B$ be a nontrivial complete atomless Boolean algebra, and let
 \[
 D=B\cup\{\omega\},
 \]
@@ -2731,11 +2730,7 @@ Hence $D$ is not regular.
 \end{proof}
 
 \begin{thm}\label{KCnosfit}
-There exists a KC frame which is strongly
-stacked and not subfit. Consequently,
-\[
-\mathrm{KC}\not\subseteq\mathrm{(sfit)}.
-\]
+There exists a KC frame which is not subfit.
 \end{thm}
 
 \begin{proof}
