@@ -113,43 +113,41 @@ Aquí va el resumen
  tambien te suegiero que agrres un paper que te guste y veas su estructura de como escrbiben las cosas}
 \cite{hochster1969prime,sexton2006point}
 
-\[
+\begin{equation}\label{DPicado}
 \begin{tikzcd}
-	& {T_2} &&& {\mathbf{(reg)}} & \\
-	{\text{S.S.}} & {T_1} & {\text{Neat}} & {\mathbf{(fit)}} & {\mathbf{(sH)}} & {\mathbf{(H)}+\mathbf{(sfit)}} \\
-	{\text{S.}} & {T_0} & {\text{Packed}} & {\mathbf{(sfit)}} & {\mathbf{(H)}} & {T_1+\mathbf{(sfit)}} \\
-	&& {T_1} && {T_1}
+	& {T_2} && {\mathbf{(reg)}} & \\
+	{\text{S.S.}} & {\text{Neat}} & {\mathbf{(fit)}} & {\mathbf{(sH)}} & {\mathbf{(H)}+\mathbf{(sfit)}} \\
+	{\text{S.}} & {\text{Packed}} & {\mathbf{(sfit)}} & {\mathbf{(H)}} & {T_1+\mathbf{(sfit)}} \\
+	& {T_1} && {T_1}
 	\arrow[Rightarrow, from=1-2, to=2-1]
 	\arrow[Rightarrow, from=1-2, to=2-2]
-	\arrow[Rightarrow, from=1-2, to=2-3]
-	\arrow[Rightarrow, from=1-5, to=2-4]
-	\arrow[Rightarrow, from=1-5, to=2-5]
-	\arrow[Rightarrow, from=1-5, to=2-6]
+	\arrow[Rightarrow, from=1-4, to=2-3]
+	\arrow[Rightarrow, from=1-4, to=2-4]
+	\arrow[Rightarrow, from=1-4, to=2-5]
 	\arrow[Rightarrow, from=2-1, to=3-1]
+	\arrow[squiggly, no head, from=2-1, to=4-2]
+	\arrow[Rightarrow, from=2-2, to=3-1]
 	\arrow[Rightarrow, from=2-2, to=3-2]
 	\arrow[Rightarrow, from=2-3, to=3-3]
+	\arrow[squiggly, no head, from=2-3, to=3-4]
+	\arrow[Rightarrow, from=2-3, to=4-4]
+	\arrow[from=2-4, to=2-3]
+	\arrow[from=2-4, to=2-5]
 	\arrow[Rightarrow, from=2-4, to=3-4]
+	\arrow[Rightarrow, from=2-5, to=3-4]
 	\arrow[Rightarrow, from=2-5, to=3-5]
-	\arrow[Rightarrow, from=2-6, to=3-6]
-	\arrow[Rightarrow, from=3-3, to=4-3]
-	\arrow[Rightarrow, from=3-5, to=4-5]
-	%\arrow[Rightarrow, from=3-6, to=4-6]
-	\arrow[Rightarrow, from=2-6, to=3-5]
-	% Squiggly: lado izquierdo
-	\arrow[squiggly, no head, from=2-1, to=2-2]
-	\arrow[squiggly, no head, from=3-1, to=2-2]
-	% Squiggly: T_1 y (sfit)
-	\arrow[squiggly, no head, from=3-4, to=4-5]
-	% Squiggly: lado derecho
-	\arrow[squiggly, no head, from=2-4, to=2-5]
-	\arrow[squiggly, no head, from=2-5, to=2-6]
-	\arrow[squiggly, no head, from=2-4, to=3-5]
-	\arrow[squiggly, no head, from=3-4, to=2-5]
-	\arrow[squiggly, no head, from=3-4, to=3-5]
+	\arrow[squiggly, no head, from=3-1, to=4-2]
+	\arrow[Rightarrow, from=3-2, to=4-2]
+	\arrow[squiggly, no head, from=3-3, to=2-4]
+	\arrow[squiggly, no head, from=3-3, to=3-4]
+	\arrow[squiggly, no head, from=3-3, to=4-4]
+	\arrow[Rightarrow, from=3-4, to=4-4]
+	\arrow[Rightarrow, from=3-5, to=4-4]
 \end{tikzcd}
-\]
+\end{equation}
 
-\[\begin{tikzcd}
+\begin{equation}\label{DNuevo}
+\begin{tikzcd}
 	&& {\mathbf{(reg)}} && \\
 	{\mathbf{(fit)}} && {\text{KC}} && {\mathbf{(sH)}} \\
 	{\mathbf{(sfit)}} && {\text{Neat}} & {\text{S.S.}} & {\mathbf{(H)}} \\
@@ -172,7 +170,8 @@ Aquí va el resumen
 	\arrow[Rightarrow, from=3-4, to=4-4]
 	\arrow[Rightarrow, dashed, from=3-5, to=3-4]
 	\arrow[Rightarrow, from=3-5, to=4-3]
-\end{tikzcd}\]
+\end{tikzcd}
+\end{equation}
 
 \section{Preliminaries}\label{Preliminaries}
 %VERSION COMPACTADA
@@ -346,6 +345,7 @@ Furthermore, if $(G, Q)$ is a HM pair,
 v_G\leq[Q']\leq w_G.
 \]
 
+\begin{comment}
 We work with two different patch constructions, point-sensitive patch and point-free patch (view~\cite[Sections 6-7]{sexton2006point}). 
 For $S$ an space, consider the set
 \[
@@ -371,7 +371,7 @@ A \arrow[rr, "\eta", bend left] \arrow[r, "i"'] & PA \arrow[r, "\iota"', hook] &
 \qquad \eta(a)=u_a,
 \]
 where $a\in A$. Thus, \(A\) is \emph{patch trivial} if the canonical frame morphism \(i:A\to PA\), $i(a)=u_a$, is an isomorphism.
-
+\end{comment}
 
 \done{Combianar secciones 2 y 3}
 
@@ -784,6 +784,34 @@ for every \(y\in\mathcal O S\), and consequently
 \end{proof}
 \end{comment}
 
+To conclude this section, we briefly recall the separation properties presented in Diagram~\ref{DPicado}. 
+Let $A$ be a frame. We say that $A$ is: 
+\begin{itemize}
+\item $\mathbf{(reg)}$ if every \(a\in A\) satisfies
+\[
+a=\bigvee\{b\in A\mid b\prec a\},
+\]
+where \(b\prec a\) means that there exists \(c\in A\) such that \(b\wedge c=0\) and \(a\vee c=1\).
+\item $\mathbf{(fit)}$ if, whenever \(a\nleq b\), there exist \(x,y\in A\) such that
+\[
+a\vee x=1,\qquad y\nleq b,\qquad x\wedge y\leq b.
+\]
+\item $\mathbf{(sfit)}$ if, whenever \(a\nleq b\), there exists \(c\in A\) such that
+\[
+a\vee c=1,\qquad b\vee c\neq 1.
+\]
+\item $\mathbf{(H)}$ if, whenever \(1\neq a\nleq b\), there exists \(c\in A\) such that
+\[
+c\nleq a, \qquad \neg c\nleq b.
+\]
+\item $\mathbf{(sH)}$ if, its codiagonal
+\[
+\Delta_A:A\oplus A\longrightarrow A
+\]
+is a closed quotient.
+\item $T_1$ if, every $p\in \pt A$ is maximal in $A$.
+\end{itemize}
+
 
 \section{Separation properties induced by compact quotients}\label{Definiciones}
 
@@ -1170,24 +1198,25 @@ is maximal.
 If $A$ is a frame $T_1$, then $\pt(A)$ is $T_1$ and, the set $M$ in \eqref{ConjuntoM}, satisfies $M=Q$.
 
 \begin{prop}\label{focales}
-Let $A$ be a $T_1$ frame. Then:
+Let $A$ be a frame. The following statements hold:
 \begin{enumerate}
-    \item $A$ is stacked if and only if
+    \item if $A$ is $T_1$ and stacked, then
     \[
     v_F(0)=w_F(0)
     \]
     for every $F\in A^\wedge$.
 
-    \item $A$ is strongly stacked if and only if
+    \item if $A$ is $T_1$ and strongly stacked, then
     \[
     v_F=w_F
     \]
     for every $F\in A^\wedge$.
+    \item If $A$ is a $T_1$ and strongly stacked, then every compact quotient is spatial.
 \end{enumerate}
 \end{prop}
 
 \begin{proof}
-Let $(F,Q)$ be an HM pair. Since $A$ is $T_1$,
+For (1) and (2), let $(F,Q)$ be an HM pair. Since $A$ is $T_1$,
 we have $M=Q$, and hence $w_G=[Q']$.
 By Proposition \ref{igualdadwF},
 \[
@@ -1195,21 +1224,40 @@ By Proposition \ref{igualdadwF},
 \]
 Both assertions now follow directly from the
 definitions of stackedness and strong stackedness.
+
+Now, if $A$ is $T_1$ and strongly stacked, then, by (2), $v_F=w_F$ for every $F\in A^\wedge$.
+Moreover, $A_{w_F}$ is spatial. Therefore, every compact quotient is spatial.
 \end{proof}
 
-\begin{obs}\label{rem:stacked-equality}
-In Proposition~\ref{focales}, it suffices to assume that
-$v_F(0)=w_F(0)$ (respectively, $v_F=w_F$) for every
-$F\in A^\wedge$ to conclude that $A$ is stacked
-(respectively, strongly stacked), without requiring
-$A$ to be $T_1$.
-\end{obs}
+\begin{cor}\label{Cocientescompactos}
+    Let $A$ be a frame and let $(F, Q)$ be an HM pair. The following statements hold:
+    \begin{enumerate}
+        \item If $v_F(0)=w_F(0)$ for every $(F,Q)$, then $A$ is stacked.
+        \item If $v_F=w_F$ for every $(F,Q)$, then $A$ is strongly stacked.
+        \item If every compact quotient is spatial, then $A$ is a strongly stacked frame.
+    \end{enumerate}
+\end{cor}
+
+\begin{proof}
+    (1) and (2) follow by definition. For (3), let $(F, Q)$ be an HM pair. By hypothesis, $A_{v_F}$ is 
+    spatial and, by~\cite[Lemma 5.7.1]{sexton2003}, $\pt A_{v_F}=Q$. Hence, $A_{v_F}\cong \mathcal{O}Q$ and
+    \[
+    \mathcal{U}_{A_F}\colon A_{v_F}\to \mathcal{O}Q
+    \]
+    is an isomorphism. Define $h\colon A\to \mathcal{O}Q$ by $h=\mathcal{U}_{A_F}\circ v_F^*$. Note that the 
+    nucleus $h_*\circ h=v_F$. Also, for $\rho=\mathcal{O}(\iota)\colon \mathcal{O}S\to \mathcal{O}Q$, where $\iota\colon Q\to S$ is
+    the insertion, we have 
+    \[
+    \rho_*\circ \rho=[Q']\quad \text{and}\quad h=\rho\circ \mathcal{U}.
+    \]
+    Therefore, $\mathcal{U}_*\circ [Q']\circ \mathcal{U}=h_*\circ h=v_F$. 
+\end{proof}
 
 We now consider conditions under
 which the corresponding identities imply the
 $T_1$ separation property.
 
-\begin{cor}\label{ImplicacionT1}
+\begin{prop}\label{ImplicacionT1}
 Let $A$ be a frame such that
 \[
 \mathcal{V}(a)=\{p\in\pt A\mid a\leq p\}
@@ -1222,10 +1270,10 @@ v_F(0)=w_F(0)
 for every $F\in A^\wedge$, then $A$ is $T_1$.
 In particular, the same conclusion holds if
 $v_F=w_F$ for every $F\in A^\wedge$.
-\end{cor}
+\end{prop}
 
 \begin{proof}
-By Proposition \ref{maximosenpt}, every point of $A$ is
+By Proposition~\ref{maximosenpt}, every point of $A$ is
 maximal in $\pt A$. Suppose that there exist
 $p\in\pt A$ and $a\in A$ such that
 $p<a<1$. By hypothesis, there is
@@ -1251,7 +1299,7 @@ for every $p\in\pt A$.
 
 \begin{proof}
 Let $p\in\pt A$. Since $A$ is $T_1$ and stacked,
-by Proposition \ref{focales} we have
+by Proposition~\ref{focales} we have
 \[
 v_{F_p}(0)=w_{F_p}(0)=p.
 \]
@@ -1272,7 +1320,7 @@ Consequently,
 \]
 \end{proof}
 
-Notice that the additional hypothesis in Corollary \ref{ImplicacionT1} 
+Notice that the additional hypothesis in Proposition~\ref{ImplicacionT1} 
 is automatically satisfied whenever $A$ is spatial. Thus, in the spatial 
 setting, our results recover the classical fact that every $T_1$ 
 stacked space is sober.
@@ -1344,7 +1392,7 @@ Then,
 v_F=w_F
 \qquad\text{for every }F\in A^\wedge.
 \]
-By Proposition \ref{focales}, $A$ is
+By Proposition~\ref{focales}, $A$ is
 strongly stacked.
 \end{ej}
 
@@ -1432,7 +1480,7 @@ Then the following statements hold:
 \mbox{ }
 \begin{enumerate}
 \item  Suppose that $A$ is $T_1$ and stacked.
-By Proposition \ref{focales},
+By Proposition~\ref{focales},
 \[
 v_F(0)=w_F(0)
 \qquad(F\in A^\wedge).
@@ -1484,7 +1532,7 @@ image under $\pi$, we obtain
 \[
 v_F(0)=w_F(0)
 \]
-for every $F\in A^\wedge$. By Remark \ref{rem:stacked-equality}, $A$ is stacked.
+for every $F\in A^\wedge$. By Corollary~\ref{Cocientescompactos}, $A$ is stacked.
 
 \item Suppose additionally that
 \[
@@ -1496,7 +1544,7 @@ By part (2),
 v_F(0)=w_F(0)
 \qquad(F\in A^\wedge).
 \]
-By Corollary \ref{ImplicacionT1}, it follows
+By Proposition~\ref{ImplicacionT1}, it follows
 that $A$ is $T_1$.
 \end{enumerate}
 \end{proof}
@@ -2508,38 +2556,6 @@ Hence $a=p$, and $A$ is $T_1$.
 \end{proof}
 \end{comment}
 
-Another consequence about the interaction between $T_1$ and strongly stacked properties
-is the following.
-
-\begin{prop}\label{Cocientescompactos}
-    Let $A$ be a frame. The following statements hold:
-    \begin{enumerate}
-        \item If $A$ is a $T_1$ strongly stacked frame, then every compact quotient is spatial.
-        \item If every compact quotient is spatial, then $A$ is a strongly stacked frame.
-    \end{enumerate}
-\end{prop}
-
-\begin{proof}
-    \mbox{}
-    \begin{enumerate}
-    \item Suppose that $A$ is strongly stacked. By Proposition~\ref{focales}, $v_F=w_F$ for every $F\in A^\wedge$.
-    Moreover, $A_{w_F}$ is spatial. Therefore, every compact quotien is spatial.
-
-    \item Let $A$ be a frame and let $(F, Q)$ an HM pair. By hypothesis, $A_{v_F}$ is 
-    spatial and, by~\cite[Lemma 5.7.1]{sexton2003}, $\pt A_{v_F}=Q$. Hence, $A_{v_F}\cong \mathcal{O}Q$ and
-    \[
-    \mathcal{U}_{A_F}\colon A_{v_F}\to \mathcal{O}Q
-    \]
-    is an isomorphism. Define $h\colon A\to \mathcal{O}Q$ by $h=\mathcal{U}_{A_F}\circ v_F^*$. Note that the 
-    nucleus $h_*\circ h=v_F$. Also, for $\rho=\mathcal{O}(\iota)\colon \mathcal{O}S\to \mathcal{O}Q$, where $\iota\colon Q\to S$ is
-    the insertion, we have 
-    \[
-    \rho_*\circ \rho=[Q']\quad \text{and}\quad h=\rho\circ \mathcal{U}.
-    \]
-    Therefore, $\mathcal{U}_*\circ [Q']\circ \mathcal{U}=h_*\circ h=v_F$. 
-    \end{enumerate}  
-\end{proof}
-
 We now compare stackedness with the stronger
 separation property $\mathbf{(H)}$. As shown in
 \cite{PasekaSmarda1992}, $\mathbf{(H)}$ implies $T_1$. However,
@@ -2596,29 +2612,23 @@ so $\widetilde A$ is not stacked.
 
 We next consider a stronger point-free
 version of the Hausdorff separation axiom.
-A frame $A$ is said to be strongly Hausdorff,
-or $\mathbf{(sH)}$, if its codiagonal
-\[
-\Delta_A:A\oplus A\longrightarrow A
-\]
-is a closed quotient.
-
 Unlike $\mathbf{(H)}$, this condition imposes
 a strong restriction on compact quotients,
 as the following result shows.
 
 
 \begin{prop}\label{sHimplicaKC}
-Every $\mathbf{(sH)}$ frame is KC.
+The following implications hold:
+\[
+\mathbf{(sH)}\Rightarrow\text{KC}\Rightarrow\text{Neat}\Rightarrow T_1.
+\]
 \end{prop}
 
 \begin{proof}
-This follows directly from
-\cite[Theorem III 9.2.1]{picado2021separation}, which states
-that every compact quotient of a strongly
-Hausdorff frame is closed.
+This follows directly from~\cite[Theorem III 9.2.1]{picado2021separation} and~\cite[Lemma 8.4.1]{sexton2003}.
 \end{proof}
 
+\begin{comment}
 \begin{prop}\label{KCimplicaT1}
 Every KC frame is $T_1$.
 \end{prop}
@@ -2643,23 +2653,7 @@ If $p<b\leq1$, then $b\nleq p$, so
 Thus $p$ is maximal in $A$. Since
 $p$ was arbitrary, $A$ is $T_1$.
 \end{proof}
-
-We briefly recall three separation properties that will be useful in what follows. A frame \(A\) is said to be \emph{regular} if every \(a\in A\) satisfies
-\[
-a=\bigvee\{b\in A\mid b\prec a\},
-\]
-where \(b\prec a\) means that there exists \(c\in A\) such that \(b\wedge c=0\) and \(a\vee c=1\).
-
-On the other hand, \(A\) is \emph{fit} if, whenever \(a\nleq b\), there exist \(x,y\in A\) such that
-\[
-a\vee x=1,\qquad y\nleq b,\qquad x\wedge y\leq b.
-\]
-Finally, \(A\) is \emph{subfit} if, whenever \(a\nleq b\), there exists \(c\in A\) such that
-\[
-a\vee c=1,\qquad b\vee c\neq 1.
-\]
-
-Every regular frame is fit, and every fit frame is subfit. We denote these properties by \(\mathbf{(reg)}\), \(\mathbf{(fit)}\), and \(\mathbf{(sfit)}\), respectively.
+\end{comment}
 
 \begin{lem}\label{KCespacial}
 Every compact subfit KC frame is spatial.
@@ -5373,402 +5367,6 @@ subfit frames which are not $T_1$, rules out implications
 from any of these properties to any property implying $T_1$.
 \end{comment}
 \end{obs}
-
-\section{Relationship with the patch construction}
-Separation properties induced by compact quotients are related with the patch 
-construction. For example, a frame is patch trivial if only if is neat
-(view~\cite[Lemma 8.2.2]{sexton2003}). Also, there exists strongly stacked frames 
-which are not patch trivial.
-
-\begin{ej}\label{ex:unit-interval-patch}
-Consider the frame $A=[0,1]$ with its usual
-order. Its implication is given by
-\[
-a\succ x=
-\begin{cases}
-1,&a\leq x,\\
-x,&a>x.
-\end{cases}
-\]
-Thus the distinguished nuclei satisfy
-\[
-u_a(x)=a\vee x,
-\qquad
-v_a(x)=a\succ x.
-\]
-
-The Scott-open filters of $A$ are
-\[
-A^\wedge
-=\{A\}\cup\{F_m:m\in[0,1)\},
-\qquad F_m=(m,1].
-\]
-For each $m\in[0,1)$, the associated fitted
-nucleus is
-\[
-v_{F_m}(x)=
-\begin{cases}
-x,&x\leq m,\\
-1,&x>m,
-\end{cases}
-\]
-while $v_A=\mathrm{tp}$.
-
-Consequently, the patch assembly $PA$ is
-generated by the nuclei $u_a$ and
-$u_a\wedge v_{F_m}$, where
-\[
-(u_a\wedge v_{F_m})(x)=
-\begin{cases}
-x,&x\leq m,\\
-a\vee x,&x>m.
-\end{cases}
-\]
-
-We now identify the spatial counterpart of
-this construction. The space of points of
-$A$ is $S=[0,1)$, with topology
-\[
-\tau=\{\varnothing\}\cup
-\{[0,a):0<a\leq1\}.
-\]
-The spatial reflection
-\[
-\mathcal U_A:A\longrightarrow\mathcal OS,
-\qquad a\longmapsto[0,a),
-\]
-is an isomorphism.
-
-Since $S$ is totally ordered,
-\cite[Corollary 4.2]{AvilaBezhaniMorandiZaldivar2020}
-implies that $N(\mathcal OS)$ is spatial.
-Moreover, $\mathcal U_A$ preserves
-Scott-open filters. By functoriality of
-the patch assembly, it induces an
-isomorphism
-\[
-P(\mathcal U_A):PA
-\xrightarrow{\cong}P(\mathcal OS).
-\]
-
-The compact saturated subsets of $S$ are
-precisely the sets
-\[
-Q_m=[0,m],\qquad 0\leq m<1,
-\]
-together with $\varnothing$.
-Their complements are $(m,1)$.
-Therefore the patch topology is generated
-by the sets
-\[
-[0,a)\qquad\text{and}\qquad(m,1),
-\]
-which generate the usual topology on
-$[0,1)$.
-
-Consequently,
-\[
-PA\cong
-\mathcal O([0,1),\tau_{\mathrm{usual}})=\mathcal{O}^pS.
-\]
-where $^p S$ denotes the patch space of $S$.
-Therefore, $A$ is not patch trivial. In particular, $PA$ is spatial and
-Hausdorff, although $A$ is not $T_1$.
-
-\end{ej}
-
-\begin{comment}
-Following the idea presented in \cite{simmons2006regularity} (or, alternatively, in \cite{simmons2004vietoris}), let us consider the linearly ordered frame 
-\[
-A=[0,1].
-\] 
-In this case the following observations hold.
-\begin{enumerate}
-\item For all $a,b\in A$ the implication $(a\succ b)$ is given by
-\[
-(a\succ b)=\begin{cases}
-1, & \text{si } a\leq b,\\
-b, & \text{si } a>b.
-\end{cases}
-\]
-\item For $a, x\in A$, the distinguished nuclei $u_a, v_a, w_a$ are given by
-\[
-u_a(x)=\begin{cases}
-  x & \text{si }a\leq x,\\
-  a & \text{si }x< a,
-\end{cases}, \quad v_a(x)=\begin{cases}
-1 & \text{si } x\geq a,\\
-a & \text{si } x<a,
-\end{cases} \quad w_a(x)=\begin{cases}
-1 & \text{si } x>a,\\
-a & \text{si } x\leq a.
-\end{cases}
-\]
-
-\item If $F\subseteq A$ is a filter, then $F$ is always admissible and has the form
-\[
-F=\nabla(w_a)=(a, 1]\quad \mbox{ o }\quad F=\nabla(v_a)=[a, 1]
-\]
-for some $a\in A$. In particular, $F\in A^\wedge$ if and only if $F=(a, 1]$.
-
-\item If $F\in A^\wedge$, the adjusted nucleus associated $v_F$ is calculated as
-\begin{equation}\label{eq:lm}
-v_F(x)=l_m(x)=\begin{cases}
-1 & \text{if } x> m,\\
-x & \text{if } x\leq m.
-\end{cases}
-\end{equation}
-where $l_m=v_m\wedge w_m$ and $m=\bigwedge F$.
-\item For $S=\pt A$ it holds that $S=[0,1)$ and the open sets in $\mathcal{O}S$ are of the form
-\[
-\mathcal{U}_A(x)=\{p\in S\mid p<x\}=[0,x).
-\]
-\item The frame $A$ is not $T_1$, since no $p\in S$ is maximal. Consequently, $A$ does not satisfy any stronger separation property in $\Frm$.
-\item For $F\in A^\wedge$ the compact saturated set associated $Q\in \mathcal{Q}S$ is of the form $Q=[0,m]$.
-\item It holds that $[Q']=v_F$; therefore, $S$ is strongly stacked.
-\item Since $[0, x)\in \mathcal{O}S$, then $[x, 1]\in \mathcal{C}S$ and $Q=[0, m]$. Therefore, the compact subsets are not closed; that is, $S$ is not packed.
-\item The frame $A$ is not efficient.
-
-\end{enumerate}
-
-The above resume some characteristics about the frame $[0,1]$. Now, we will perform the analysis of the patch constructions of 
-$A$ and its point space $S$.
-
-Remember that for $A\in \Frm$ and $S\in \Top$ we have 
-\[
-\text{Pbase}=\{u_a\wedge v_F\mid a\in A, F\in A^\wedge\}\quad \text{y}\quad \text{pbase}=\{U\cap Q'\mid U\in \mathcal{O}S, Q\in \mathcal{Q}S\}
-\]
-where Pbase generates the patch frame of $A$ and pbase generates the topology of the patch space of $S$. By \eqref{eq:lm} we have that 
-\[
-\text{Pbase}=\{u_a\wedge l_m\mid a\in [0,1], m\in [0,1)\}.
-\]
-
-For $x\in A$  we have
-\[
-(u_a\wedge l_m)(x)=u_a(x)\wedge l_m(x).
-\]
-
-Let us analyze the value of this map according to the relative position of $x$ and $m$.
-\begin{description}
-\item[Case 1] If $x<m$, then 
-\[
-(u_a\wedge l_m)(x)=u_a(x)\wedge x=x.
-\]
-\item[Case 2] If $x=m$, then 
-\[
-(u_a\wedge l_m)(x)=u_a(m)\wedge m=x.
-\]
-\item[Case 3] If $x>m$, then 
-\[
-(u_a\wedge l_m)(x)=u_a(x)\wedge 1=u_a(x).
-\]
-\end{description}
-
-In the first two cases, the value of $a$ does not affect the evaluation. Thus, the only non-trivial case occurs when $m<x$, where the value of $(u_a\wedge l_m)(x)$
-depends on the relative position of $a$ and $x$. We therefore distinguish the following two subcases.
-\begin{description}
-\item[Case 3.1] If $m<x<a$, then 
-\[
-(u_a\wedge l_m)(x)=a.
-\]
-\item[Case 3.2] If $m<a\leq x$, then 
-\[
-(u_a\wedge l_m)(x)=x.
-\]
-\end{description}
-
-From the preceding analysis, we conclude that the non-trivial generators of Pbase correspond precisely to the pairs $(m,a)$ with $m<a$. Consequently, 
-the frame $PA$ is determined by the open intervals of the form $(m,a)$, where $m\in\pt A$ and $a\in A$.
-
-We now turn to the question of whether $PA$ satisfies any separation property. To this end, we recall the relationship between the point-free patch construction and its spatial counterpart.
-
-Let $A$ be an arbitrary frame and let $S=\pt A$ be its space of points. The two patch constructions are related by the following commutative diagram:
-\[\begin{tikzcd}
-	A & PA & NA \\
-	{\mathcal{O}S} & {P\mathcal{O}S} & {N\mathcal{O}S} \\
-	& {\mathcal{O}^pS} & {\mathcal{O}^fS}
-	\arrow[from=1-1, to=1-2]
-	\arrow["{\mathcal{U}_A}"', from=1-1, to=2-1]
-	\arrow[hook, from=1-2, to=1-3]
-	\arrow["{P(\mathcal{U}_A)}", from=1-2, to=2-2]
-	\arrow["{N(\mathcal{U}_A)}", from=1-3, to=2-3]
-	\arrow[from=2-1, to=2-2]
-	\arrow[hook, from=2-1, to=3-2]
-	\arrow[hook, from=2-2, to=2-3]
-	\arrow["\pi", from=2-2, to=3-2]
-	\arrow["\sigma", from=2-3, to=3-3]
-	\arrow[hook, from=3-2, to=3-3]
-\end{tikzcd}\]
-where $\mathcal{O}^fS$ is the Skula topology (or front topology) of $S$. In \cite{sexton2006point} is named
-\emph{the patch assembly diagram} and more details about it can also be found in \cite{sexton2003point}.
-
-In our case, $\mathcal{U}_A$ is an isomorphism. Moreover, under $\mathcal{U}_A$, the patch construction turns out to be functorial and, therefore,
-$PA\cong P\mathcal{O}S$. Similarly, $NA\cong N\mathcal{O}S$.
-To describe explicitly $P\mathcal{O}S$ and $N\mathcal{O}S$, we use the following result, which can be consulted in \cite{AvilaBezhaniMorandiZaldivar2020}.
-
-\begin{prop}\label{Ensamble espacial}
-Let $S$ be a partially ordered set.
-\begin{enumerate}
-  \item If $S$ has no infinite antichains, then $N\mathcal{O}S$ is spatial.
-  \item If $S$ is totally ordered, then $N\mathcal{O}S$ is spatial.
-\end{enumerate}
-\end{prop}
-
-Thus, by Proposition \ref{Ensamble espacial} we have that $N\mathcal{O}S$ is spatial and therefore $N\mathcal{O}S\cong \mathcal{O}^fS$. With all this information,
-the patch assembly diagram, in our particular case is as follows.
-
-\[\begin{tikzcd}
-	A & PA & NA \\
-	{\mathcal{O}S} & {\mathcal{O}^pS} & {\mathcal{O}^fS}
-	\arrow[from=1-1, to=1-2]
-	\arrow["\cong"', from=1-1, to=2-1]
-	\arrow[from=1-2, to=1-3]
-	\arrow["\cong", from=1-2, to=2-2]
-	\arrow["\cong", from=1-3, to=2-3]
-	\arrow[from=2-1, to=2-2]
-	\arrow[from=2-2, to=2-3]
-\end{tikzcd}\]
-Therefore, if we want to study the frame $PA$, we can study the patch topology $\mathcal{O}^pS$. Remember that 
-\[
-\text{pbase}=\{U\cap Q'\mid U\in \mathcal{O}S, Q\in \mathcal{Q}S\}.
-\]
-In our case,
-\[
-\text{pbase}=\{[0, a)\cap [m, 1)\mid a\in [0,1], m\in [0,1)\}=\{(m,a)\}.
-\]
-
-Since the topology generated by the intervals $(m,a)$ coincides with the usual topology on $[0,1)$, the space $^pS$ is Hausdorff. Consequently, $\mathcal{O}^pS\cong PA$ satisfies $\mathbf{(H)}$, 
-even when $A$ is not $T_1$ nor neat.
-\end{comment}
-
-\begin{lem}\label{patchiso}
-Let $A$ be a frame, if the morphism $P(\mathcal{U})\colon PA\rightarrow P\mathcal{O}S$ 
-is an isomorphism, then $A$ is strongly stacked.
-
-\end{lem}
-
-
-\begin{proof}
-Consider any open filter $F$ on $A$ and the compact saturated determined by it, say $Q$, 
-thus we have the nuclei $\mathrm{v}_{F}$ and $\mathcal{U}_{*}[Q']\mathcal{U}=Q[U]$, we neee to observe the action of 
-$\mathrm{P}(\mathcal{U})$ on these two nuclei, in order to do that remember that we have a conmutative diagram:
-
-\[\begin{tikzcd}
-	A & PA & NA \\
-	{\mathcal{O}S} & {P\mathcal{O}S} & {N\mathcal{O}S} \\
-	& {\mathcal{O}^pS} & {\mathcal{O}^fS}
-	\arrow[from=1-1, to=1-2]
-	\arrow["{\mathcal{U}_A}"', from=1-1, to=2-1]
-	\arrow["\iota",hook, from=1-2, to=1-3]
-	\arrow["{P(\mathcal{U}_A)}", from=1-2, to=2-2]
-	\arrow["{N(\mathcal{U}_A)}", from=1-3, to=2-3]
-	\arrow[from=2-1, to=2-2]
-	\arrow[hook, from=2-1, to=3-2]
-	\arrow["\imath '",hook, from=2-2, to=2-3]
-	\arrow["\pi", from=2-2, to=3-2]
-	\arrow["\sigma", from=2-3, to=3-3]
-	\arrow[hook, from=3-2, to=3-3]
-\end{tikzcd}\]
-
-since $N(\mathcal{U})\iota=\imath (P\mathcal{U})$, that is, $P(\mathcal{U})$ 
-is the restriction of $N(\mathcal{U})$ to $PA$, then 
-
-\[P(\mathcal{U})(\mathrm{v}_{F})=N(\mathcal{U})(\mathrm{v}_{F})=\bigvee\{u_{\mathcal{U}(v_{F})}\wedge v_{\mathcal{U}(x)}\mid x\in A \}\]
-
-since the morphism $\mathcal{U}$ transforms open filters we have 
-
-
-
-\[\bigvee\{u_{\mathcal{U}(v_{F})}\wedge v_{\mathcal{U}(x)}\mid x\in A \}=\bigvee\{u_{v_{\mathcal{U}F}}\wedge v_{\mathcal{U}(x)}\mid x\in A \}\]
-
-
-But this representation is the corresponding to the nucleus $\mathrm{v}_{\mathcal{U}F}$.
-\todo{Completar esta prueba}
-\end{proof}
-
-\done{Considerar incluir información sobre los parches}
-
-\begin{lem}\label{CaracterizacionwF}
-    Let $A$ be a $T_1$ frame. If $(F, Q)$ is an HM pair, then 
-    \[
-    w_F=\bigwedge_{p\in Q}u_p.
-    \] 
-\end{lem}
-
-\begin{proof}
-If $A$ is a $T_1$ frame, for $q\in Q$,
-    \[
-    u_q(x)=q\vee x=\left\{\begin{array}{lc}
-        q, & x\leq q,\\
-        1, & x\nleq q.
-    \end{array}\right.
-    \]
-
-Thus, 
-\[
-\bigwedge_{q\in Q}u_q(x)=\bigwedge_{q\in Q}\left\{\begin{array}{lc}
-        q, & x\leq q,\\
-        1, & x\nleq q.
-    \end{array}\right.
-    =\bigwedge\{q\in Q\mid x\leq q\}=w_F(x).
-\]
-\end{proof}
-
-In~\cite[Definition 4.1.3]{sexton2003}, Sexton introduced the \emph{tightly packed spaces}. 
-Namely, $S$ is tightly packed if every campact saturated set is finite.
-
-\begin{thm}\label{T1SSPA}
-Let $A$ be a $T_1$ strongly stacked frame.
-If $S=\pt A$ is finitely packed, then $A$
-has trivial patch assembly.
-\end{thm}
-
-\begin{proof}
-Let $F\in A^\wedge$, and let $Q$ be its
-corresponding compact saturated subset
-of $S$. Since $S$ is finitely packed,
-we may write
-\[
-Q=\{p_1,\ldots,p_n\}.
-\]
-
-As $A$ is $T_1$ and strongly stacked,
-we have $v_F=w_F$. Hence, by \ref{CaracterizacionwF}
-$x\in A$,
-\[
-v_F(x)=\bigwedge_{i=1}^n(p_i\vee x)=\left(\bigwedge_{i=1}^n p_i\right)\vee x.
-\]
-
-Thus
-\[
-v_F=u_{\bigwedge_{i=1}^n p_i}.
-\]
-
-Since $PA$ is generated
-by nuclei of the form $u_a\wedge v_F$,
-all its generators are closed. Therefore
-\[
-PA=\{u_a:a\in A\}\cong A.
-\]
-and hence $A$ is patch trivial.
-\end{proof}
-
-\begin{cor}\label{C1SSPA}
-Let $A$ be a $T_1$ strongly stacked frame.
-If $S=\pt A$ is finitely packed, then
-$A$ is KC.
-\end{cor}
-
-\begin{proof}
-By Theorem~\ref{T1SSPA}, every fitted
-nucleus $v_F$, with $F\in A^\wedge$,
-is closed. Moreover, since $A$ is $T_1$
-and strongly stacked, $v_F=w_F$.
-Thus every admissibility interval
-$[v_F,w_F]$ consists of a single closed
-nucleus. Hence $A$ is KC.
-\end{proof}
-
 
 %\bibliographystyle{amsalpha}
 \bibliographystyle{amsplain}
