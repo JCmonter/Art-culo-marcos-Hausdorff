@@ -131,8 +131,8 @@ Aquí va el resumen
 	\arrow[Rightarrow, from=2-3, to=3-3]
 	\arrow[squiggly, no head, from=2-3, to=3-4]
 	\arrow[Rightarrow, from=2-3, to=4-4]
-	\arrow[from=2-4, to=2-3]
-	\arrow[from=2-4, to=2-5]
+	\arrow[squiggly, no head, from=2-4, to=2-3]
+	\arrow[squiggly, no head, from=2-4, to=2-5]
 	\arrow[Rightarrow, from=2-4, to=3-4]
 	\arrow[Rightarrow, from=2-5, to=3-4]
 	\arrow[Rightarrow, from=2-5, to=3-5]
@@ -182,7 +182,8 @@ Aquí va el resumen
 %VERSION COMPACTADA
 %\subsection{Frames, nuclei, and open filters}
 
-We recall the basic notions and notation concerning frames, nuclei, and open filters; for general background, see the standard references on point-free topology (\cite{Johnstone82,PicadoPultr,simmons_frames}).
+We recall the basic notions and notation concerning frames. For general background, 
+see the standard references on point-free topology (\cite{Johnstone82,PicadoPultr,Picapicado2021separation,simmons_frames}).
 
 A \emph{frame} is a complete lattice $A$ satisfying
 \[
@@ -342,8 +343,8 @@ $G=\{U\in\mathcal OS\mid Q\subseteq U\}\in \mathcal{O}S^\wedge$ and for $a\in A$
 \[
 a\in F\iff Q\subseteq \mathcal{U}(a)\iff \mathcal{U}(a)\in G.
 \]
-When $F, Q, G$ are related as above, we call $(F, Q, G)$ is a \emph{HM triple}.
-Furthermore, if $(G, Q)$ is a HM pair,
+When $F, Q, G$ are related as above, we call $(F, Q, G)$ an \emph{HM triple}.
+Furthermore, if $(G, Q)$ is an HM pair,
 \[
 \nabla([Q'])=G,
 \qquad
@@ -877,13 +878,57 @@ counterparts of stackedness and strong stackedness.
 Let $S$ be a sober space and let ($G, Q$) be an HM pair.
 Recall that $S$ is stacked if
 \[
-v_G(\varnothing)=(Q')^\circ
+\partial_G^\infty(S)=\overline{Q},
 \]
 for every such pair $(G,Q)$, and strongly stacked if
 \[
-v_G=[Q']
+\partial_G^\infty=\langle Q\rangle,
 \]
 for every such pair.
+
+When $S=\pt A$, we have the following relationship.
+
+\begin{lem}\label{inducciontransfinita}
+Let $\alpha\in \Ord$ and $X\in CS$. Then
+\[
+\partial_F^\alpha(X)=\big(f_F^\alpha(X')\big)'.
+\]
+In particular, for every \(U\in\mathcal{O}S\),
+\[
+    \bigl(\partial_F^\infty(U')\bigr)'=v_F(U).
+\]
+\end{lem}
+
+\begin{proof}
+We proceed by transfinite induction on $\alpha$.
+For $\alpha=0$, the identity follows from
+$\partial_F^0=\mathrm{id}=f_F^0$.
+
+Suppose that the identity holds for $\alpha$. Then
+\[
+\begin{aligned}
+\partial_F^{\alpha+1}(X)
+ &=\partial_F(\partial_F^\alpha(X))\\
+ &=\bigl(f_F((\partial_F^\alpha(X))')\bigr)'\\
+ &=\bigl(f_F(f_F^\alpha(X'))\bigr)'\\
+ &=\bigl(f_F^{\alpha+1}(X')\bigr)'.
+\end{aligned}
+\]
+If $\lambda$ is a limit ordinal, then
+\[
+\begin{aligned}
+\partial_F^\lambda(X)
+ &=\bigcap_{\alpha<\lambda}\partial_F^\alpha(X)\\
+ &=\bigcap_{\alpha<\lambda}(f_F^\alpha(X'))'\\
+ &=\left(\bigcup_{\alpha<\lambda}
+ f_F^\alpha(X')\right)'\\
+ &=\bigl(f_F^\lambda(X')\bigr)'.
+\end{aligned}
+\]
+Thus, the identity holds for every ordinal
+$\alpha$. Taking the stable value of the
+iterations yields the last assertion.
+\end{proof}
 
 Denote by
 \[
@@ -907,12 +952,12 @@ we obtain
 \[
 x\in \nabla(\mathcal U_*\circ k\circ\mathcal U)
 \iff k(\mathcal{U}(x))=S\iff\mathcal{U}(x)\in G\iff x\in F.
-\]|
+\]
 Hence $\mathcal U_*\circ k\circ\mathcal U$ belongs
 to the admissibility interval $[v_F,w_F]$.
 \end{proof}
 
-Hence Proposition~\ref{morfismo} gives the map
+Proposition~\ref{morfismo} gives the map
 \[
 \Phi\colon [v_G,w_G]\longrightarrow[v_F,w_F],
 \qquad
@@ -999,50 +1044,6 @@ HM pair $(F,Q)$.
 \end{dfn}
 
 Clearly, every strongly stacked frame is stacked. We now show that these properties are conservative. 
-To this end, we first establish the relation between the corresponding transfinite iterations on 
-closed and open sets.
-
-\begin{lem}\label{inducciontransfinita}
-Let $\alpha\in \Ord$ and $X\in CS$. Then
-\[
-\partial_F^\alpha(X)=\big(f_F^\alpha(X')\big)'.
-\]
-In particular, for every \(U\in\mathcal{O}S\),
-\[
-    \bigl(\partial_F^\infty(U')\bigr)'=v_F(U).
-\]
-\end{lem}
-
-\begin{proof}
-We proceed by transfinite induction on $\alpha$.
-For $\alpha=0$, the identity follows from
-$\partial_F^0=\mathrm{id}=f_F^0$.
-
-Suppose that the identity holds for $\alpha$. Then
-\[
-\begin{aligned}
-\partial_F^{\alpha+1}(X)
- &=\partial_F(\partial_F^\alpha(X))\\
- &=\bigl(f_F((\partial_F^\alpha(X))')\bigr)'\\
- &=\bigl(f_F(f_F^\alpha(X'))\bigr)'\\
- &=\bigl(f_F^{\alpha+1}(X')\bigr)'.
-\end{aligned}
-\]
-If $\lambda$ is a limit ordinal, then
-\[
-\begin{aligned}
-\partial_F^\lambda(X)
- &=\bigcap_{\alpha<\lambda}\partial_F^\alpha(X)\\
- &=\bigcap_{\alpha<\lambda}(f_F^\alpha(X'))'\\
- &=\left(\bigcup_{\alpha<\lambda}
- f_F^\alpha(X')\right)'\\
- &=\bigl(f_F^\lambda(X')\bigr)'.
-\end{aligned}
-\]
-Thus, the identity holds for every ordinal
-$\alpha$. Taking the stable value of the
-iterations yields the last assertion.
-\end{proof}
 
 \begin{prop}\label{apiladoconservativa}
 The notions of stackedness and strong stackedness are conservative.
@@ -1066,42 +1067,25 @@ v_F=\mathcal{U}_*\circ[Q']\circ \mathcal{U}=[Q']
 for every H--M pair $(F,Q)$, and hence $S$
 is strongly stacked.
 
-Now suppose that $S$ is stacked. By definition,
+To prove that stackedness is conservative, note that, by definition and Lemma~\ref{inducciontransfinita},
 \[
-Q=\partial_F^\infty(S).
+(Q')^\circ=v_F(\varnothing).
 \]
-Consequently,
+ 
+Now suppose that $S$ is stacked, by Lemma~\ref{lem:auxiliar},
 \[
-Q'=(\partial_F^\infty(S))'
-   =v_F(\varnothing),
-\]
-where the last equality follows from Lemma \ref{inducciontransfinita}.
-By Lemma \ref{lem:auxiliar},
-\[
-\begin{aligned}
-(U_*\circ[Q']\circ U)(\varnothing)
- &=[Q'](\varnothing)\\
- &=(Q')^\circ\\
- &=Q'\\
- &=v_F(\varnothing).
-\end{aligned}
+(\mathcal{U}_*\circ[Q']\circ \mathcal{U})(\varnothing)=[Q'](\varnothing)=(Q')^\circ=v_F(\varnothing).
 \]
 Therefore, $A$ is stacked.
 
 Conversely, if $A$ is stacked, then
 \[
 v_F(\varnothing)
- =(U_*\circ[Q']\circ U)(\varnothing)
- =Q'.
+ =(\mathcal{U}_*\circ[Q']\circ \mathcal{U})(\varnothing)
+ =(Q')^\circ.
 \]
-By Lemma \ref{inducciontransfinita},
-\[
-(\partial_F^\infty(S))'=Q',
-\]
-and hence $\partial_F^\infty(S)=Q$.
-Thus, $S$ is stacked.
+Therefore, $S$ is stacked.
 \end{proof}
-
 
 Neatness requires every fitted nucleus associated
 with an open filter to determine a closed compact
@@ -1133,9 +1117,8 @@ examples show.
 \begin{ej}\label{T1nostacked}
 \mbox{ }
 \begin{enumerate}
-\item The frame $A=[0,1]$, studied in
-Example~\ref{ex:unit-interval-patch}, is
-strongly stacked but not $T_1$. Indeed,
+\item The linearly ordered frame $A=[0,1]$ is
+strongly stacked but not $T_1$ (view~\cite[Subsection 9.2]{simmons2004vietoris}). Indeed,
 for every open filter
 $F_r=(r,1]$, $0\leq r<1$, the corresponding
 compact saturated set is $Q_r=[0,r]$, and
@@ -1245,9 +1228,9 @@ Moreover, $A_{w_F}$ is spatial. Therefore, every compact quotient is spatial.
 
 \begin{proof}
     (1) and (2) follow by definition. For (3), let $(F, Q)$ be an HM pair. By hypothesis, $A_{v_F}$ is 
-    spatial and, by~\cite[Lemma 5.7.1]{sexton2003}, $\pt A_{v_F}=Q$. Hence, $A_{v_F}\cong \mathcal{O}Q$ and
+    spatial and, by~\cite[Lemma 5.7.1]{sexton2003}, $\pt (A_{v_F})=Q$. Hence, 
     \[
-    \mathcal{U}_{A_F}\colon A_{v_F}\to \mathcal{O}Q
+    A_{v_F}\cong \mathcal{O}Q \quad\text{and}\quad \mathcal{U}_{A_F}\colon A_{v_F}\to \mathcal{O}Q
     \]
     is an isomorphism. Define $h\colon A\to \mathcal{O}Q$ by $h=\mathcal{U}_{A_F}\circ v_F^*$. Note that the 
     nucleus $h_*\circ h=v_F$. Also, for $\rho=\mathcal{O}(\iota)\colon \mathcal{O}S\to \mathcal{O}Q$, where $\iota\colon Q\to S$ is
@@ -2756,6 +2739,14 @@ Lemma~\ref{KCespacial},
 a contradiction. Therefore $D$ is not subfit.
 \end{proof}
 
+\begin{cor}\label{KCnosH}
+    If $A$ is a compact KC frame not $\mathbf{(reg)}$, then $A$ is not $\mathbf{(sH)}$.
+\end{cor}
+
+\begin{proof}
+    By~\cite[Theorem III 9.1.1]{picado2021separation}, compact $\mathbf{(sH)}$ frames are regular. Hence, if $A$ is compact KC but not $\mathbf{(reg)}$, it cannot be $\mathbf{(sH)}$.
+\end{proof}
+
 \begin{comment}
 We now compare stackedness with the stronger separation property
 $\mathbf{(H)}$. As shown in \cite{PasekaSmarda1992}, property $\mathbf{(H)}$ implies $T_1$. Nevertheless, property
@@ -3053,14 +3044,9 @@ h\circ f_F^{\alpha+1}
 For a limit ordinal $\lambda$, preservation
 of arbitrary joins gives
 \[
-\begin{aligned}
-h(f_F^\lambda(x))
-&=\bigvee_{\alpha<\lambda}
-h(f_F^\alpha(x))\\
-&\leq\bigvee_{\alpha<\lambda}
-f_G^\alpha(h(x))\\
-&=f_G^\lambda(h(x)).
-\end{aligned}
+h(f_F^\lambda(x))=\bigvee_{\alpha<\lambda}
+h(f_F^\alpha(x))\leq\bigvee_{\alpha<\lambda}
+f_G^\alpha(h(x))=f_G^\lambda(h(x)).
 \]
 Finally, taking an ordinal at which both
 iterations have stabilized yields
@@ -3114,8 +3100,7 @@ Thus $A_j$ is $\alpha$-neat, and hence neat.
 We now turn to coproducts. The comparison
 established in Lemma~\ref{finftyf} allows us to prove
 that neatness is preserved under arbitrary
-coproducts, without first treating the
-binary case.
+coproducts.
 
 \begin{thm}\label{coprodE}
 Neatness is preserved under arbitrary
@@ -3667,9 +3652,7 @@ Proposition~\ref{tidyquout} and Proposition~\ref{coprodE}. Hence, the standard c
 for coreflectivity of full subcategories of \(\Frm\) applies.
 \end{proof}
 
-We now examine the inheritance of the stronger
-properties introduced above. We first show that
-strong stackedness is inherited by open quotients,
+We now show that strong stackedness is inherited by quotients,
 and then establish the corresponding result for KC.
 
 \begin{prop}\label{Cocientefapilado}
@@ -3809,47 +3792,35 @@ finite coproducts.
 \end{thm}
 
 \begin{proof}
-Let $D=B\cup\{\omega\}$ be the frame constructed
-in Lemma~\ref{KCnotreg}. Then $D$ is
-compact and KC, but not regular.
+Let $D=B\cup\{\omega\}$ be the frame constructed in
+Lemma~\ref{KCnotreg}. Then $D$ is compact and KC, but not regular.
 
-By \cite[Theorem III 9.1.1]{picado2021separation},
-every compact strongly Hausdorff frame is
-regular. Consequently, $D$ is not strongly
-Hausdorff.
-
-Consider the codiagonal frame morphism
+Consider the codiagonal frame homomorphism
 \[
-\Delta:D\oplus D\longrightarrow D,
+    \Delta:D\oplus D\longrightarrow D,
 \]
 characterized by
 \[
-\Delta\iota_1=\mathrm{id}_D=\Delta\iota_2,
+    \Delta\circ\iota_1=\id_D=\Delta\circ\iota_2,
 \]
-where $\iota_1,\iota_2$ are the canonical
-coproduct injections.
+where $\iota_1,\iota_2$ are the canonical coproduct
+injections.
 
-Since $\Delta$ is surjective, the associated
-nucleus
+Since $\Delta$ is surjective, the associated nucleus
 \[
-j_\Delta=\Delta_*\Delta
+    j_\Delta=\Delta_*\circ\Delta
 \]
-determines a quotient of $D\oplus D$
-isomorphic to $D$, and therefore compact.
+determines a quotient of $D\oplus D$ isomorphic to $D$,
+and therefore compact.
 
-Suppose that $D\oplus D$ is KC. Then
-$j_\Delta$ must be a closed nucleus.
-Equivalently, the localic diagonal of $D$
-is a closed sublocale, which means that
-$D$ is strongly Hausdorff. This contradicts
-Proposition~\ref{KCnotreg}.
+Suppose that $D\oplus D$ is KC. Then $j_\Delta$ must
+be a closed nucleus. By the characterization of strongly
+Hausdorff frames in terms of the codiagonal morphism,
+it follows that $D$ is strongly Hausdorff. This contradicts
+Corollary~\ref{KCnosH}.
 
-Therefore,
-\[
-D\oplus D\text{ is not KC}.
-\]
-Hence KC is not preserved under finite
-coproducts.
+Therefore, $D\oplus D$ is not KC. Hence KC is not
+preserved under finite coproducts.
 \end{proof}
 
 We conclude this section by comparing the
