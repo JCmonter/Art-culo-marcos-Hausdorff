@@ -1024,26 +1024,42 @@ in Sexton's definitions, the nucleus
 provides a natural point-free counterpart. 
 
 \begin{dfn}\label{def:apilado-marcos}
-Let $A$ be a frame and $(F,Q)$ an HM pair.
+Let $A$ be a frame and $(F,Q,G)$ an HM triple.
 We say that:
 \begin{itemize}
     \item $A$ is \emph{$FQ$-stacked} if
     \[
-    (\mathcal{U}_*\circ[Q']\circ \mathcal{U})(0)=v_F(0).
+        (\mathcal U_*\circ[Q']\circ\mathcal U)(0)
+        =v_F(0).
+    \]
+
+    \item $A$ is \emph{$FQ$-weakly stacked} if
+    \[
+        \mathcal U_*\circ v_G\circ\mathcal U=v_F.
     \]
 
     \item $A$ is \emph{$FQ$-strongly stacked} if
     \[
-    \mathcal{U}_*\circ[Q']\circ \mathcal{U}=v_F.
+        \mathcal U_*\circ[Q']\circ\mathcal U=v_F.
     \]
 \end{itemize}
+
 The frame $A$ is \emph{stacked} (respectively,
-\emph{strongly stacked}) if it is $FQ$-stacked
-(respectively, $FQ$-strongly stacked) for every
-HM pair $(F,Q)$.
+\emph{weakly stacked}, \emph{strongly stacked}) if it
+is $FQ$-stacked (respectively, $FQ$-weakly stacked,
+$FQ$-strongly stacked) for every HM triple $(F,Q,G)$.
 \end{dfn}
 
-Clearly, every strongly stacked frame is stacked. We now show that these properties are conservative. 
+Clearly, every strongly stacked frame is stacked.
+Moreover, since
+\[
+    v_F
+    \leq \mathcal U_*\circ v_G\circ\mathcal U
+    \leq \mathcal U_*\circ[Q']\circ\mathcal U,
+\]
+every strongly stacked frame is also weakly stacked.
+We now show that stackedness and strong stackedness
+are conservative.
 
 \begin{prop}\label{apiladoconservativa}
 The notions of stackedness and strong stackedness are conservative.
@@ -3823,74 +3839,81 @@ Therefore, $D\oplus D$ is not KC. Hence KC is not
 preserved under finite coproducts.
 \end{proof}
 
-We conclude this section by comparing the
-compact quotients of a frame with those of
-its quotients. Let $j\in NA$,
-$F\in A^\wedge$, and $G=j_*F$.
-Consider the compact quotients
+We conclude this section by comparing the compact
+quotients of a frame with those of its quotients.
+Let $j\in NA$, $G\in (A_j)^\wedge$, and
+$F=j_*G\in A^\wedge$. Consider the compact quotients
 \[
-A_F=\{x\in A\mid v_F(x)=x\},
-\qquad
-A_{j,G}=\{y\in A_j\mid v_G(y)=y\}.
+    A_F=\{x\in A\mid v_F(x)=x\},
+    \qquad
+    A_{j,G}=\{y\in A_j\mid v_G(y)=y\}.
 \]
 
 By Lemma~\ref{finftyf},
 \[
-j\circ v_F\leq v_G\circ j.
+    j^*\circ v_F\leq v_G\circ j^*.
 \]
-Since $v_G$ is idempotent, this implies
+Since $v_G$ is idempotent and $v_F$ is inflationary,
+we obtain
 \[
-v_G\circ j\circ v_F=v_G\circ j.
-\]
-Thus, the frame morphism
-$H=v_G\circ j:A\to A_{j,G}$
-factors through $v_F$, inducing
-\[
-h:A_F\longrightarrow A_{j,G},
-\qquad h(x)=v_G(j(x)).
+    v_G\circ j^*\circ v_F=v_G\circ j^*.
 \]
 
+Thus, the frame morphism
+\[
+    H=v_G^*\circ j^*:A\longrightarrow A_{j,G}
+\]
+factors through $v_F^*$, inducing a unique frame
+morphism
+\[
+    h:A_F\longrightarrow A_{j,G},
+    \qquad h(x)=v_G(j^*(x)).
+\]
+
+Moreover, since $H$ is surjective and
+$h\circ v_F^*=H$, the homomorphism $h$ is surjective.
+
 \begin{prop}\label{VFsquare}
-The map $h$ is a frame morphism, and the
-following diagram commutes:
+The map \(h\) is a surjective frame morphism, and the following diagram commutes.:
 \begin{equation}\label{Cuadrado}
 \begin{tikzcd}
-A \arrow[r,"v_F"] \arrow[d,"j"']
+A \arrow[r,"v_F^*"] \arrow[d,"j^*"']
   & A_F \arrow[d,"h"]\\
-A_j \arrow[r,"v_G"']
+A_j \arrow[r,"v_G^*"']
   & A_{j,G}.
 \end{tikzcd}
 \end{equation}
 \end{prop}
 
 \begin{proof}
-The map $h$ preserves finite meets and $1$,
-as it is the restriction of $H=v_G\circ j$.
+The map $h$ preserves finite meets and $1$, since it
+is the restriction of the frame morphism
+$H=v_G^*\circ j^*$.
 
-Let $X\subseteq A_F$. Since joins in $A_F$
-are computed by applying $v_F$, we have
+Let $X\subseteq A_F$. Since joins in $A_F$ are computed
+by applying $v_F$, we have
 \[
 \begin{aligned}
-h\left(\bigvee_{A_F}X\right)
-&=v_G\left(j\left(v_F\left(
-  \bigvee_A X\right)\right)\right)\\
-&=v_G\left(j\left(\bigvee_A X\right)\right)\\
-&=\bigvee_{A_{j,G}}h[X].
+    h\left(\bigvee_{A_F}X\right)
+    &=v_G\left(j^*\left(v_F\left(\bigvee_A X\right)\right)\right)\\
+    &=v_G\left(j^*\left(\bigvee_A X\right)\right)\\
+    &=\bigvee_{A_{j,G}}h[X].
 \end{aligned}
 \]
-Thus $h$ preserves arbitrary joins.
-Finally,
+Thus, $h$ preserves arbitrary joins and hence is a
+frame morphism.
+
+By construction,
 \[
-h\circ v_F=v_G\circ j
+    h\circ v_F^*=v_G^*\circ j^*,
 \]
-by construction, so the diagram commutes.
+so the diagram commutes. Moreover, since $v_G^*$ and
+$j^*$ are surjective, so is $h$.
 \end{proof}
 
 We now specialize the preceding construction
 to the spatial reflection. Let $(F, Q, G)$ 
-be an HM triple.
-
-The point spaces of $A_F$ and
+be an HM triple. The point spaces of $A_F$ and
 $(\mathcal O(\pt A))_G$ are both identified
 with $Q$. Consequently, the preceding
 construction yields a commutative diagram
@@ -3902,11 +3925,11 @@ $\mathcal OQ$ (\cite[Lemma 5.7.1]{sexton2003}).
 	A && {A_F} & \\
 	&&& {\mathcal{O}Q} \\
 	{\mathcal{O}S} && {\mathcal{O}S_G}
-	\arrow["{v_F}", from=1-1, to=1-3]
+	\arrow["{v_F^*}", from=1-1, to=1-3]
 	\arrow["{\mathcal{U}_A}"', from=1-1, to=3-1]
 	\arrow["{\mathcal{U}_{A_F}}", from=1-3, to=2-4]
 	\arrow["h"', from=1-3, to=3-3]
-	\arrow["{v_G}"', from=3-1, to=3-3]
+	\arrow["{v_G^*}"', from=3-1, to=3-3]
 	\arrow["{\mathcal{U}_{\mathcal{O}S_G}}"', from=3-3, to=2-4]
 \end{tikzcd}
 \end{equation}
@@ -3917,9 +3940,9 @@ refer to it as the \(Q\)-square.
 
 \begin{thm}\label{haus1}
 Under the hypotheses of the $Q$-square,
-if $A$ satisfies $(H)$, then
+if $A$ satisfies $\mathbf{(H)}$, then
 \[
-\mathcal OQ\cong Q'.
+\mathcal OQ\cong \uparrow Q'.
 \]
 Equivalently, the frame of opens of the
 point space of $A_F$ is isomorphic to
@@ -3928,32 +3951,29 @@ space.
 \end{thm}
 
 \begin{proof}
-Suppose that $A$ satisfies $(H)$.
-Since $(H)$ is conservative,
-$S=\pt A$ is Hausdorff. Thus $Q$ is
-closed in $S$, and hence $Q'\in\mathcal OS$.
+Suppose that $A$ satisfies $\mathbf{(H)}$. Since $\mathbf{(H)}$ is
+conservative, $S=\pt A$ is Hausdorff. Thus, $Q$
+is closed in $S$, and hence $Q'\in\mathcal OS$.
 
-Since every Hausdorff space is strongly
-stacked,
+Since every Hausdorff space is strongly stacked,
 \[
-v_G=[Q']=u_{Q'}.
+    v_G=[Q']=u_{Q'}.
 \]
 Therefore,
 \[
-(\mathcal OS)_{v_G}
-=(\mathcal OS)_{u_{Q'}}
-\cong Q'.
+    (\mathcal OS)_{v_G}
+    =(\mathcal OS)_{u_{Q'}}
+    =\uparrow Q'.
 \]
-Moreover, $u_{Q'}$ is a complemented
-nucleus, so $(\mathcal OS)_{v_G}$ is
-spatial. Since
+
+Moreover, since $\uparrow Q'$ is a closed quotient
+of the spatial frame $\mathcal OS$, it is spatial.
+Together with the identification
+$\pt((\mathcal OS)_{v_G})\cong Q$, this yields
 \[
-\pt((\mathcal OS)_{v_G})=Q,
-\]
-we conclude that
-\[
-\mathcal OQ\cong
-(\mathcal OS)_{v_G}\cong Q'.
+    \mathcal OQ
+    \cong(\mathcal OS)_{v_G}
+    =\uparrow Q'.
 \]
 \end{proof}
 
@@ -4601,44 +4621,24 @@ neatness implies strong stackedness of
 the frame.
 
 \begin{prop}\label{EficienteFapilado}
-Let $A$ be a neat frame. If
-\begin{equation}\label{WS}
-\mathcal U\circ v_F=v_G\circ\mathcal U
-\end{equation}
-for every H--M triple $(F,Q,G)$, then
-$A$ is strongly stacked.
+If $A$ is a neat and weakly stacked frame, then $A$
+is strongly stacked.
 \end{prop}
 
 \begin{proof}
-Let $S=\pt A$ and let $(F,Q,G)$ be an
-H--M triple. Since $A$ is neat,
-$\mathcal OS$ is neat, and hence $S$
-is stacked and packed. Thus $Q$ is
-closed in $S$, so $Q'\in\mathcal OS$.
-
-By stackedness and Lemma~\ref{inducciontransfinita},
+Let $S=\pt A$ and let $(F,Q,G)$ be an HM triple.
+Since $A$ is neat, by Proposition~\ref{NeatSS}, $S$ is
+strongly stacked. Thus,
 \[
-v_G(0)=Q'.
+    v_G=[Q'].
 \]
-Since $\mathcal OS$ is neat,
+Since $A$ is weakly stacked, we obtain
 \[
-v_G=u_{Q'}=[Q'].
+    v_F=\mathcal U_*\circ v_G\circ\mathcal U
+       =\mathcal U_*\circ[Q']\circ\mathcal U.
 \]
-By hypothesis,
-\[
-\mathcal U\circ v_F=[Q']\circ\mathcal U.
-\]
-Applying the right adjoint $\mathcal U_*$,
-we obtain
-\[
-v_F=\mathcal U_*\circ[Q']\circ\mathcal U.
-\]
-Therefore $A$ is strongly stacked.
+Therefore, $A$ is strongly stacked.
 \end{proof}
-
-When a frame $A$ satisfies~\eqref{WS} for every HM triple, 
-we say that $A$ is \emph{weakly stacked}
-.
 
 We next compare KC with the preceding
 properties.
@@ -4665,15 +4665,15 @@ stacked.
 \end{prop}
 
 \begin{proof}
-Since every KC frame is $T_1$ and neat,
-for each $F\in A^\wedge$ there exist
-$d,a\in A$ such that
+Let $F\in A^\wedge$. Since both $v_F$ and $w_F$
+belong to the admissibility interval $[v_F,w_F]$
+and $A$ is KC, there exist $d,a\in A$ such that
 \[
-v_F=u_d,\qquad w_F=u_a,
+    v_F=u_d,\qquad w_F=u_a,
 \]
 where $d=v_F(0)$ and $a=w_F(0)$.
 
-By Proposition~\ref{focales},
+Since every KC frame is $T_1$, by Proposition~\ref{focales} and Corrolary~\ref{Cocientescompactos},
 \[
 \begin{aligned}
 A\text{ stacked}
