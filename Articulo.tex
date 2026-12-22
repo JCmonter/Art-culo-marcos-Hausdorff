@@ -4587,25 +4587,27 @@ we obtain
 \end{proof}
 \end{comment}
 
-In the spatial case, Hausdorff axiom $T_2$ imply that every compact subset is closed.
-We translate this phenomena to frames through compact quotients. Theorem~\ref{haus1} 
-related $mathcal{O}Q$ with the compact closed quotient $\uparrow Q'$, but the general 
-ask is in a frame $\mathbf{(H)}$, every compact quotient is closed?
+In classical topology, every compact subset of a Hausdorff space is closed. In the point-free setting, 
+this property can be formulated in terms of compact quotients. Theorem~\ref{haus1} establishes a 
+relationship between $\mathcal{O}Q$ and the compact closed quotient $\uparrow Q'$. However, the 
+following natural question arises: is every compact quotient of an $\mathbf{(H)}$ frame closed?
 
-Respond to the above is the aim main of KC and neat frames.
+The notions of KC and neat frames arise in connection with this question. The following theorem provides 
+a negative answer.
 
 \begin{thm}\label{CCH}
-    There exists $\mathbf{(H)}$ frames with compact quotients that are not closed.
+     There exists an $\mathbf{(H)}$ frame admitting a compact quotient that is not closed.
 \end{thm}
 
 \begin{proof}
-    To prove this, we need a frame such that it is $\mathbf{(H)}$ but not KC. By~\cite[Proposition III.3.4.1]{picado2021separation}, $\mathbf{(H)}$ 
-    frames are closed under coproducts and, by~Theorem~\ref{oplusKC}, KC frames are not closet under coproducts. Furthermore, by Corollary~\ref{KCnosH} and 
-    Example~\ref{HnoS}, $\tilde{A}$ is a KC $\mathbf{(H)}$ frame such that $\tilde{A}\oplus\tilde{A}$ is $\mathbf{(H)}$ but not KC. Therefore, 
-    $\tilde{A}\oplus\tilde{A}$ is a $\mathbf{(H)}$ frame with compact quotients that are not closed. 
+    By Corollary~\ref{KCnosH} and Example~\ref{HnoS}, $\widetilde A$ is a KC frame satisfying $\mathbf{(H)}$ 
+    such that $\widetilde A\oplus\widetilde A$ is not KC. Since the class of $\mathbf{(H)}$ frames is closed 
+    under coproducts (see~\cite[Proposition III.3.4.1]{picado2021separation}), $\widetilde A\oplus\widetilde A$
+     satisfies $\mathbf{(H)}$. Hence, $\widetilde A\oplus\widetilde A$ admits a compact quotient that is not closed.
 \end{proof}
 
-The frame $D$ in Lemma~\ref{KCnotreg} is a KC frame, but it is not $\mathbf{(H)}$. Thus, by Theorem~\ref{CCH}, we have
+On the other hand, the frame $D$ constructed in Lemma~\ref{KCnotreg} is KC but does not satisfy $\mathbf{(H)}$. 
+Thus, by Theorem~\ref{CCH}, we have
 \begin{equation}\label{ImcomparabilidadHKC}
 \begin{tikzcd}
 	{\text{KC}} & {\mathbf{(H)}}
