@@ -3977,6 +3977,8 @@ $\pt((\mathcal OS)_{v_G})\cong Q$, this yields
 \]
 \end{proof}
 
+
+
 \begin{comment}
 We now turn to the inheritance of the stronger properties introduced
 above. We first show that strong stackedness is inherited by quotients,
@@ -4585,6 +4587,31 @@ we obtain
 \end{proof}
 \end{comment}
 
+In the spatial case, Hausdorff axiom $T_2$ imply that every compact subset is closed.
+We translate this phenomena to frames through compact quotients. Theorem~\ref{haus1} 
+related $mathcal{O}Q$ with the compact closed quotient $\uparrow Q'$, but the general 
+ask is in a frame $\mathbf{(H)}$, every compact quotient is closed?
+
+Respond to the above is the main objetive of KC and neat frames.
+
+\begin{thm}\label{CCH}
+    There exists $\mathbf{(H)}$ frames with compact quotients that are not closed.
+\end{thm}
+
+\begin{proof}
+    To prove this, we need a frame such that it is $\mathbf{(H)}$ but not KC. By~\cite[Proposition III.3.4.1]{picado2021separation}, $\mathbf{(H)}$ 
+    frames are closed under coproducts and, by~Theorem~\ref{oplusKC}, KC frames are not closet under coproducts. Furthermore, by Corollary~\ref{KCnosH} and 
+    Example~\ref{HnoS}, $\tilde{A}$ is a KC $\mathbf{(H)}$ frame such that $\tilde{A}\oplus\tilde{A}$ is $\mathbf{(H)}$ but not KC. Therefore, 
+    $\tilde{A}\oplus\tilde{A}$ is a $\mathbf{(H)}$ frame with compact quotients that are not closed. 
+\end{proof}
+
+The frame $D$ in Lemma~\ref{KCnotreg} is a KC frame, but it is not $\mathbf{(H)}$. Thus, by Theorem~\ref{CCH}, we have
+\begin{equation}\label{ImcomparabilidadHKC}
+\begin{tikzcd}
+	{\text{KC}} & {\mathbf{(H)}}
+	\arrow[squiggly, no head, from=1-1, to=1-2]
+\end{tikzcd}
+\end{equation}
 
 \section{Interaction among compact-quotient separation properties}\label{Interaccion entre propiedades}
 
@@ -5295,7 +5322,8 @@ established in \cite{picado2021separation} and the results obtained here.
 	\arrow[Rightarrow, from=2-1, to=4-1]
 	\arrow[Rightarrow, from=2-1, to=5-4]
 	\arrow[Rightarrow, from=2-4, to=2-5]
-	\arrow["{\ref{sHimplicaKC}}", Rightarrow, from=2-4, to=3-4]
+	\arrow["{\ref{sHimplicaKC}}"'{pos=0.5}, Rightarrow, from=2-4, to=3-4]
+	\arrow["{\ref{ImcomparabilidadHKC}}"', squiggly, no head, from=2-5, to=3-4]
 	\arrow["{\ref{HnoS}}"{pos=0.4}, squiggly, no head, from=2-5, to=4-7]
 	\arrow[Rightarrow, from=2-5, to=5-4]
 	\arrow[squiggly, no head, from=2-5, to=5-7]
