@@ -4913,22 +4913,42 @@ Since this holds for every HM-pair $(F,Q)$, the result follows.
 \end{proof}
 \end{comment}
 
+\begin{prop}\label{NeatSSimplicaKC}
+Every neat strongly stacked frame is KC.
+\end{prop}
+
+\begin{proof}
+Let $A$ be neat and strongly stacked.
+Since neatness implies $T_1$, by Proposition~\ref{focales},
+\[
+v_F=w_F
+\qquad(F\in A^\wedge).
+\]
+Moreover, by neatness,
+\[
+v_F=u_{v_F(0)}.
+\]
+Thus every admissibility interval
+$[v_F,w_F]$ consists of a single closed
+nucleus. Hence $A$ is KC.
+\end{proof}
+
+
 \begin{thm}\label{KCiffNeat}
 Let $A$ be a spatial frame. Then $A$ is
 KC if and only if it is neat.
 \end{thm}
 
 \begin{proof}
-The forward implication follows from
-Proposition~\ref{KCneat}. Conversely,
-suppose that $A$ is spatial and neat.
-Write $A\cong\mathcal OS$ for some
-topological space $S$.
-By the spatial characterization of
-neatness, $S$ is packed and stacked,
-so $S$ is strongly stacked. Hence
-$\mathcal OS$ is KC, and therefore
-so is $A$.
+The forward implication follows from Proposition~\ref{KCneat}.
+Conversely, suppose that $A$ is spatial and neat.
+Since $\mathcal U$ is an isomorphism, for every
+HM triple $(F,Q,G)$ we have
+\[
+    v_F=\mathcal U_*\circ v_G\circ\mathcal U.
+\]
+Thus $A$ is weakly stacked. By Proposition~\ref{EficienteFapilado},
+$A$ is strongly stacked, and hence, by Proposition~\ref{NeatSSimplicaKC}, $A$ is KC.
 \end{proof}
 
 \begin{comment}
@@ -4952,28 +4972,6 @@ stacked, and therefore $\mathcal{O}(S)$ is KC. Thus $A$ is KC.
 \end{proof}
 \end{comment}
 
-
-\begin{prop}\label{NeatSSimplicaKC}
-Every neat strongly stacked frame is KC.
-\end{prop}
-
-\begin{proof}
-Let $A$ be neat and strongly stacked.
-Since neatness implies $T_1$, by Proposition~\ref{focales},
-\[
-v_F=w_F
-\qquad(F\in A^\wedge).
-\]
-Moreover, by neatness,
-\[
-v_F=u_{v_F(0)}.
-\]
-Thus every admissibility interval
-$[v_F,w_F]$ consists of a single closed
-nucleus. Hence $A$ is KC.
-\end{proof}
-
-
 We have shown that every KC frame is neat
 and that every neat strongly stacked frame
 is KC. This naturally raises the question
@@ -4996,7 +4994,7 @@ Consequently,
 \]
 \end{thm}
 
-
+\begin{comment}
 \begin{proof}
 Let $B$ be a nontrivial atomless complete Boolean
 algebra, and consider the frame
@@ -5203,6 +5201,82 @@ obtain
 Finally, since every neat strongly stacked
 frame is KC, the frame $A$ is not strongly
 stacked either.
+\end{proof}
+\end{comment}
+
+\begin{proof}
+Let $B$ be a nontrivial atomless complete Boolean
+algebra and consider the frame
+\[
+    C=\{(a,b)\in B\times B\mid a\leq b\},
+\]
+with coordinatewise operations. Set
+\[
+    A=C\cup\{\top\},
+\]
+where $\top$ is a new top element, so that
+$1_C=(1_B,1_B)<\top$.
+
+Recall that $B^\wedge=\{B\}$. Let $G\in A^\wedge$.
+If $G\cap C\neq\emptyset$, then $1_C\in G$.
+Since the diagonal frame morphism
+\[
+    \delta\colon B\longrightarrow C,\qquad
+    \delta(b)=(b,b),
+\]
+and the inclusion $C\hookrightarrow A$ preserve
+directed joins,
+\[
+    H=\{b\in B\mid(b,b)\in G\}
+\]
+is a Scott-open filter of $B$. Hence $H=B$,
+so $0_A\in G$ and therefore $G=A$.
+
+Otherwise, $G=\{\top\}$. Since $\top$ is compact
+in $A$, the filter $\{\top\}$ is Scott-open.
+Consequently,
+\[
+    A^\wedge=\{A,\{\top\}\}.
+\]
+Moreover,
+\[
+    v_A=\operatorname{tp}=u_\top,
+    \qquad
+    v_{\{\top\}}=\id_A=u_{0_A}.
+\]
+Thus $A$ is neat.
+
+Now define $j\colon A\longrightarrow A$ by
+\[
+    j(x)=
+    \begin{cases}
+        (b,b), & x=(a,b)\in C,\\
+        \top,  & x=\top.
+    \end{cases}
+\]
+It is straightforward to verify that $j$ is
+inflationary, idempotent, and preserves finite
+meets. Hence $j\in NA$. Moreover,
+\[
+    \nabla(j)=\{\top\}\in A^\wedge,
+\]
+so $A_j$ is compact.
+
+However, $j(0_A)=0_A$, whereas
+\[
+    j(0_B,1_B)=(1_B,1_B)\neq(0_B,1_B).
+\]
+Thus $j\neq u_{j(0_A)}=\id_A$, and hence $j$
+is not closed. Therefore $A$ is not KC.
+
+By Theorem~\ref{KCiffNeat}, $A$ is not spatial, and by
+Proposition~\ref{NeatSSimplicaKC}, $A$ is not strongly stacked.
+Consequently,
+\[
+    \mathrm{KC}\subsetneq\mathrm{Neat},
+    \qquad
+    \mathrm{Neat}\nsubseteq\mathrm{S.S.}
+\]
 \end{proof}
 
 The preceding theorem shows that neatness alone does not imply either KC 
