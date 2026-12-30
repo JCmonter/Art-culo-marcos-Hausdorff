@@ -1,9 +1,9 @@
 \babel@toc {english}{}\relax 
 \contentsline {section}{Todo list}{1}{section*.2}%
-\contentsline {section}{\tocsection {}{1}{Introduction}}{1}{section.1}%
-\contentsline {section}{\tocsection {}{2}{Preliminaries}}{2}{section.2}%
-\contentsline {section}{\tocsection {}{3}{Separation properties induced by compact quotients}}{5}{section.3}%
-\contentsline {subsection}{\tocsubsection {}{3.1}{Comparison with Classical Separation Axioms}}{9}{subsection.3.1}%
-\contentsline {subsection}{\tocsubsection {}{3.2}{Inheritance and preservation properties}}{16}{subsection.3.2}%
-\contentsline {section}{\tocsection {}{4}{Interaction among compact-quotient separation properties}}{22}{section.4}%
-\contentsline {section}{\tocsection {}{}{References}}{26}{section*.13}%
+\contentsline {section}{\tocsection {}{1}{Introduction}}{2}{section.1}%
+\contentsline {section}{\tocsection {}{2}{Preliminaries}}{3}{section.2}%
+\contentsline {section}{\tocsection {}{3}{Separation properties induced by compact quotients}}{6}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Comparison with Classical Separation Axioms}}{10}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Inheritance and preservation properties}}{17}{subsection.3.2}%
+\contentsline {section}{\tocsection {}{4}{Interaction among compact-quotient separation properties}}{23}{section.4}%
+\contentsline {section}{\tocsection {}{}{References}}{27}{section*.13}%

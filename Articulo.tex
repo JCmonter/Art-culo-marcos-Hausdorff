@@ -94,9 +94,16 @@
 %$\cortext[cor1]{Corresponding author}
 
 \begin{abstract}
-Aquí va el resumen
+In classical topology, every compact subset of a Hausdorff space is closed. Motivated by this fact, we investigate separation properties induced by compact quotients of frames. 
+Building on the work of Sexton and Simmons on neatness, we introduce the notion of a KC frame, in which every compact quotient is closed, and formulate point-free versions of 
+stackedness and strong stackedness, together with the notion of weak stackedness. We establish relationships among these properties and examine their interaction with classical 
+separation properties of frames. In particular, we show that KC and neatness are equivalent for spatial frames, but that this equivalence fails in general. We also establish 
+sufficient conditions under which a neat frame is KC and prove that the KC property is inherited by arbitrary quotients but is not preserved under binary coproducts. Finally, 
+we show that, unlike in classical topology, the Hausdorff separation property $\mathbf{(H)}$ does not guarantee that every compact quotient is closed.
 \end{abstract}
 
+\keywords{Frames, point-free topology, separation axioms,
+compact quotients, KC frames, neatness, stackedness}
 
 \maketitle
 
@@ -108,10 +115,39 @@ Aquí va el resumen
 \listoftodos
 
 \section{Introduction}\label{Introducción}
-\todo{Completar la introducción.}
- \done{hay que modificar el formato bastante, hay muchas separaciones en las demostraciones eso se ve raro 
- tambien te suegiero que agrres un paper que te guste y veas su estructura de como escrbiben las cosas}
-\cite{hochster1969prime,sexton2006point}
+In classical topology, one of the fundamental consequences of the Hausdorff separation axiom is that every compact 
+subset of a Hausdorff space is closed. A natural question is whether an analogous result holds in the point-free 
+setting. To address this question, we consider the Hausdorff separation property $\mathbf{(H)}$, introduced by Johnstone and 
+Sun Shu-Hao (see~\cite{JohnstoneSun1988}), and investigate whether every compact quotient of a frame satisfying $\mathbf{(H)}$
+ is closed.
+
+In~\cite{sexton2006ordinal,sexton2006point,sexton2003}, Sexton and Simmons investigated the relationship between compact 
+saturated subsets of topological spaces and certain classes of nuclei on frames. In particular, they introduced the notion 
+of neatness and studied its relationship with the notions of stackedness and strong stackedness in topological spaces. 
+Their approach, based on fitted nuclei associated with Scott-open filters, provides a natural framework for investigating 
+compact quotients of frames. However, the relationship between these notions and the Hausdorff separation property $\mathbf{(H)}$ 
+deserves further investigation.
+
+Motivated by the work of Sexton and Simmons, we approach these questions from the perspective of compact quotients of frames. 
+We introduce the notion of a KC frame, that is, a frame in which every compact quotient is closed. We also formulate point-free 
+versions of stackedness and strong stackedness and introduce the notion of weak stackedness. Our main purpose is to investigate 
+the relationships among these properties and their interaction with classical separation properties of frames.
+
+Diagram~\eqref{DPicado} summarizes some known relationships among separation properties in classical and point-free topology. 
+The left-hand side concerns topological spaces, whereas the right-hand side concerns frames (see~\cite[p. 84]{picado2021separation}). 
+These relationships provide the starting point for our investigation.
+
+
+One of the main objectives of this paper is to investigate how KC, neatness, and the notions of stackedness interact with 
+classical separation properties of frames. Diagram~\eqref{DNuevo} illustrates the relationships under consideration. 
+In this diagram, a dashed double-headed arrow between two properties indicates that their relationship is to be investigated.
+
+Among our main results, we establish that every KC frame is neat and that the converse holds for spatial frames but fails in general. 
+We also show that neatness, together with either weak stackedness or strong stackedness, implies the KC property. Furthermore, we 
+prove that KC is inherited by arbitrary quotients but is not preserved under binary coproducts.
+
+These results provide a framework for examining whether the classical relationship between compactness and closedness in Hausdorff 
+spaces extends to frames satisfying $\mathbf{(H)}$.
 
 \begin{equation}\label{DPicado}
 \begin{tikzcd}
@@ -145,7 +181,6 @@ Aquí va el resumen
 	\arrow[Rightarrow, from=3-5, to=4-4]
 \end{tikzcd}
 \end{equation}
-
 \begin{equation}\label{DNuevo}
 \begin{tikzcd}
 	&& {\mathbf{(reg)}} && \\
@@ -178,12 +213,16 @@ Aquí va el resumen
 \end{tikzcd}
 \end{equation}
 
+\done{Completar la introducción.}
+\done{hay que modificar el formato bastante, hay muchas separaciones en las demostraciones eso se ve raro 
+ tambien te suegiero que agrres un paper que te guste y veas su estructura de como escrbiben las cosas}
+
 \section{Preliminaries}\label{Preliminaries}
 %VERSION COMPACTADA
 %\subsection{Frames, nuclei, and open filters}
 
 We recall the basic notions and notation concerning frames. For general background, 
-see the standard references on point-free topology (\cite{Johnstone82,PicadoPultr,Picapicado2021separation,simmons_frames}).
+see the standard references on point-free topology (\cite{Johnstone82,PicadoPultr,picado2021separation,simmons_frames}).
 
 A \emph{frame} is a complete lattice $A$ satisfying
 \[
